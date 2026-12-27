@@ -1074,6 +1074,9 @@ __HEAD__
   .ui a,.ui button{pointer-events:auto}
 
   .mark{position:absolute; top:var(--pad); left:var(--pad); font-weight:500; letter-spacing:.08em}
+  /* the page is dragged and clicked, never typed in: no text cursor (browsers
+     draw a blinking one here when caret browsing, F7, is on) and no selection */
+  body{caret-color:transparent; -webkit-user-select:none; user-select:none}
   /* ---- opening title ----
      The page loads behind frosted glass with the title card on top. One small
      scroll dissolves both; scrolling up from the first project brings them back.
