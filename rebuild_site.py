@@ -1073,17 +1073,19 @@ __HEAD__
   .ui a,.ui button{pointer-events:auto}
 
   .mark{position:absolute; top:var(--pad); left:var(--pad); font-weight:500; letter-spacing:.08em}
-  /* who and what, readable at a glance; sentence case against the small caps */
-  .intro{position:absolute; top:calc(var(--pad) + 7vh); left:var(--pad); max-width:min(44rem,56vw);
-    text-transform:none; letter-spacing:0}
+  /* Who and what, readable at a glance. Every size follows the SMALLER of
+     viewport width and height, and widths are in em, so the block keeps its
+     line breaks at any screen size and always ends above the bar at 58%. */
+  .intro{position:absolute; left:var(--pad); top:calc(var(--pad) + 6.5vh);
+    font-size:clamp(13px,min(1.25vw,2.3vh),34px); text-transform:none; letter-spacing:0;
+    max-width:22.5em}  /* 22.5em at 1.25vw = 28vw: inside the first panel of a triptych */
   .intro::before{content:''; position:absolute; z-index:-1; inset:-22vh -14vw -9vh -6vw;
     background:radial-gradient(closest-side,rgba(0,0,0,.5),rgba(0,0,0,0))}
-  .intro h1{margin:0; font-weight:400; font-size:clamp(34px,4.2vw,84px); line-height:1.02; letter-spacing:-.025em}
-  .intro p{margin:1em 0 0; font-size:clamp(15px,1.2vw,24px); line-height:1.45; max-width:34em}
-  .intro ul{margin:1.3em 0 0; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:.5em .6em}
-  .intro li{padding:.45em .9em; border:1px solid rgba(255,255,255,.55); border-radius:99px;
-    background:rgba(0,0,0,.28); font-size:clamp(12px,.92vw,18px)}
-  .intro .kw{max-width:none; font-size:var(--sm); text-transform:uppercase; letter-spacing:.04em; opacity:.85}
+  .intro h1{margin:0; font-weight:400; font-size:2.6em; line-height:1.02; letter-spacing:-.025em; white-space:nowrap}
+  .intro p{margin:1em 0 0; line-height:1.45}
+  .intro .kw{margin-top:1.7em; font-size:max(10px,.62em); line-height:1.7; text-wrap:balance;
+    text-transform:uppercase; letter-spacing:.05em}
+  .intro .kw + .kw{margin-top:.6em; opacity:.85}
   .count{position:absolute; top:var(--pad); right:var(--pad); font-variant-numeric:tabular-nums}
 
   /* the editorial bar, the whole row is the link to the project */
@@ -1115,8 +1117,9 @@ __HEAD__
 
   @media (max-width:760px){
     :root{--pad:5vw; --sm:12px; --lg:17px}
-    .intro{top:calc(var(--pad) + 60px); right:var(--pad); max-width:none}
-    .intro .kw{font-size:11px}
+    .intro{top:calc(var(--pad) + 52px); right:var(--pad); max-width:none; font-size:clamp(13px,min(4vw,2.4vh),20px)}
+    .intro h1{font-size:2.2em}
+    .intro .kw{margin-top:1.3em; font-size:max(10px,.68em); line-height:1.6}
     /* the gesture hint and the counter both go: the meta bar already shows the
        index, and touch users do not need to be told to scroll */
     .hint{display:none}
@@ -1145,6 +1148,8 @@ __HEAD__
     .cell.yr{grid-column:1/-1; grid-row:3; text-align:left}
     .ticks{display:none}
   }
+  /* a phone on its side has room for the headline and offer only */
+  @media (max-height:480px){ .intro .kw{display:none} }
   @media (prefers-reduced-motion:reduce){
     .slide.on video,.slide.on img{animation:none}
   }
@@ -1160,7 +1165,7 @@ __HEAD__
   <div class="intro">
     <h1>__HEADLINE__</h1>
     <p>__SERVICE__</p>
-    <ul>__OFFER__</ul>
+    <p class="kw">__OFFER__</p>
     <p class="kw">__KEYWORDS__</p>
   </div>
   <div class="count"><span id="cNow">01</span> &#8202;/&#8202; <span id="cAll">01</span></div>
@@ -1419,8 +1424,8 @@ for key, value in {
     '__MARK__': html.escape(site['name']),
     '__HEADLINE__': html.escape(site['hero_headline']),
     '__SERVICE__': html.escape(site['hero_lede']),
-    '__OFFER__': ''.join(f'<li>{html.escape(name)}</li>' for name, _ in site['services']),
-    '__KEYWORDS__': html.escape(site['hero_keywords']),
+    '__OFFER__': html.escape('\u00a0/ '.join(name for name, _ in site['services'])),
+    '__KEYWORDS__': html.escape(site['hero_keywords'].replace(' /', '\u00a0/')),
     '__EMAIL__': site['email'],
     '__META__': digital_meta,
 }.items():
