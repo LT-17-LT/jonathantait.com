@@ -11,11 +11,11 @@
 <link rel='icon' href='/favicon-32.png' sizes='32x32' />
 <link rel='icon' href='/favicon-192.png' sizes='192x192' />
 <link rel='apple-touch-icon' href='/apple-touch-icon.png' />
-<meta name='theme-color' content='#e7e2d9' />
+<meta name='theme-color' content='#ffffff' />
 <style>
   *,*::before,*::after{box-sizing:border-box}
   :root{
-    --bg:#e7e2d9; --ink:#171513;
+    --bg:#ffffff; --ink:#171513;
     --mute:rgba(23,21,19,.58); --line:rgba(23,21,19,.16);
     --serif:'Fraunces',Georgia,serif;
     --sans:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -60,19 +60,20 @@
   .spread.flip .shot{order:-1}
   .say{margin:0 0 1.2em;font-size:clamp(30px,3.9vw,80px);line-height:1.02;
     letter-spacing:-.025em;text-transform:uppercase;font-weight:400;text-wrap:balance}
-  .lede{margin:0 0 3vh;font-size:clamp(15px,1.15vw,23px);line-height:1.5;max-width:46ch}
   .cols{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:2vw}
   .cols h3{margin:0 0 .9em;font-size:var(--sm);text-transform:uppercase;
     letter-spacing:.06em;color:var(--mute);font-weight:400}
   .cols p{margin:0 0 1.4em;font-size:clamp(13px,.95vw,18px);line-height:1.62}
   .cols li{list-style:none;font-size:clamp(13px,.95vw,18px);line-height:1.9}
   .cols ul{margin:0;padding:0}
-  .cols .side ul{margin-bottom:1.6em}
-  .offer{margin:0 0 4vh;padding:0;list-style:none;border-top:1px solid var(--line)}
-  .offer li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:1.5vw;
-    padding:.95em 0;border-bottom:1px solid var(--line);font-size:clamp(14px,1vw,20px);line-height:1.45}
-  .offer h2{margin:0;font-size:inherit;font-weight:500}
-  .offer p{margin:0;color:rgba(23,21,19,.72)}
+  /* info: one column, everything underneath each other, with room to breathe */
+  .about .lede{max-width:40em;font-size:clamp(16px,1.2vw,24px);line-height:1.62}
+  .about .lede p{margin:0 0 1.1em}
+  .about section{padding:clamp(22px,3.2vh,40px) 0;border-top:1px solid var(--line);
+    font-size:clamp(14px,1.02vw,20px);line-height:1.62}
+  .about .lede + section{margin-top:clamp(36px,6vh,72px)}
+  .about h2{margin:0 0 .45em;font-size:1.12em;line-height:1.35;font-weight:500}
+  .about section p{margin:0;max-width:38em;color:rgba(23,21,19,.72)}
   /* cross-link to the other half of the practice */
   .cross{display:flex;align-items:center;justify-content:space-between;gap:1em;
     padding:.9em 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -100,7 +101,6 @@
     .spread .shot{position:static;aspect-ratio:4/5}
     .spread.flip .shot{order:0}
     .cols{grid-template-columns:1fr;gap:3vh}
-    .offer li{grid-template-columns:1fr;gap:.25em}
     .foot{grid-template-columns:1fr;gap:3vh}
     .bar nav{gap:1.1em}
   }
@@ -141,7 +141,7 @@
     <a href="https://www.linkedin.com/in/iamjonathantait/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
   <div><h3>Enquiries</h3><a href="mailto:tait@jonathantait.com">tait@jonathantait.com</a></div>
   <div><h3>Based</h3><span>Düsseldorf / Cape Town</span>
-    <span>&#169; 2026 Jonathan Tait</span></div>
+    <span>&#169; 2027 Jonathan Tait</span></div>
 </footer>
 </body>
 </html>

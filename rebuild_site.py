@@ -33,7 +33,7 @@ HEAD_HTML = """<link rel='preconnect' href='https://fonts.googleapis.com' />
 <link rel='icon' href='/favicon-32.png' sizes='32x32' />
 <link rel='icon' href='/favicon-192.png' sizes='192x192' />
 <link rel='apple-touch-icon' href='/apple-touch-icon.png' />
-<meta name='theme-color' content='#e7e2d9' />"""
+<meta name='theme-color' content='#ffffff' />"""
 
 
 # ---------------------------------------------------------------- helpers
@@ -169,8 +169,8 @@ def wrap_words(text):
 
 page_css = """
 :root{
-  --egg:#f4efe6;
-  --egg2:#efe8dc;
+  --egg:#ffffff;
+  --egg2:#ffffff;
   --ink:#171513;
   --muted:rgba(23,21,19,.76);
   --line:rgba(23,21,19,.12);
@@ -185,12 +185,12 @@ page_css = """
   --serif:'Fraunces',Georgia,'Times New Roman',serif;
 }
 *{box-sizing:border-box}
-body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:linear-gradient(180deg,var(--egg),#f8f5ef 40%,var(--egg2));color:var(--ink);line-height:1.56}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--egg);color:var(--ink);line-height:1.56}
 a{text-decoration:none;color:inherit}
 img,video{display:block;max-width:100%}
 button{font:inherit}
 .shell{width:min(calc(100% - 32px),1220px);margin:0 auto}
-.nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;background:linear-gradient(180deg,rgba(244,239,230,.95),rgba(244,239,230,.76),transparent)}
+.nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.76),transparent)}
 .nav a,.btn,.gallery-btn{min-height:44px;padding:11px 15px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.5);display:inline-flex;align-items:center;gap:8px;transition:background .2s ease,border-color .2s ease}
 .nav a:hover,.btn:hover,.gallery-btn:hover{background:#fffaf4;border-color:rgba(23,21,19,.2)}
 .btn.primary{background:linear-gradient(135deg,var(--gold-soft),var(--gold));color:white;border-color:transparent}
@@ -350,7 +350,7 @@ render_bio_profile_page(bio_project)
 project_css = """
   *,*::before,*::after{box-sizing:border-box}
   :root{
-    --bg:#e0dee1; --ink:#181818; --mute:rgba(24,24,24,.55); --line:rgba(24,24,24,.16);
+    --bg:#ffffff; --ink:#181818; --mute:rgba(24,24,24,.55); --line:rgba(24,24,24,.16);
     --serif:'Fraunces',Georgia,serif;
     --sans:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
     --pad:2.2vw;
@@ -1508,7 +1508,7 @@ for key, value in {
 SUB_CSS = """
   *,*::before,*::after{box-sizing:border-box}
   :root{
-    --bg:#e7e2d9; --ink:#171513;
+    --bg:#ffffff; --ink:#171513;
     --mute:rgba(23,21,19,.58); --line:rgba(23,21,19,.16);
     --serif:'Fraunces',Georgia,serif;
     --sans:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -1553,19 +1553,20 @@ SUB_CSS = """
   .spread.flip .shot{order:-1}
   .say{margin:0 0 1.2em;font-size:clamp(30px,3.9vw,80px);line-height:1.02;
     letter-spacing:-.025em;text-transform:uppercase;font-weight:400;text-wrap:balance}
-  .lede{margin:0 0 3vh;font-size:clamp(15px,1.15vw,23px);line-height:1.5;max-width:46ch}
   .cols{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:2vw}
   .cols h3{margin:0 0 .9em;font-size:var(--sm);text-transform:uppercase;
     letter-spacing:.06em;color:var(--mute);font-weight:400}
   .cols p{margin:0 0 1.4em;font-size:clamp(13px,.95vw,18px);line-height:1.62}
   .cols li{list-style:none;font-size:clamp(13px,.95vw,18px);line-height:1.9}
   .cols ul{margin:0;padding:0}
-  .cols .side ul{margin-bottom:1.6em}
-  .offer{margin:0 0 4vh;padding:0;list-style:none;border-top:1px solid var(--line)}
-  .offer li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:1.5vw;
-    padding:.95em 0;border-bottom:1px solid var(--line);font-size:clamp(14px,1vw,20px);line-height:1.45}
-  .offer h2{margin:0;font-size:inherit;font-weight:500}
-  .offer p{margin:0;color:rgba(23,21,19,.72)}
+  /* info: one column, everything underneath each other, with room to breathe */
+  .about .lede{max-width:40em;font-size:clamp(16px,1.2vw,24px);line-height:1.62}
+  .about .lede p{margin:0 0 1.1em}
+  .about section{padding:clamp(22px,3.2vh,40px) 0;border-top:1px solid var(--line);
+    font-size:clamp(14px,1.02vw,20px);line-height:1.62}
+  .about .lede + section{margin-top:clamp(36px,6vh,72px)}
+  .about h2{margin:0 0 .45em;font-size:1.12em;line-height:1.35;font-weight:500}
+  .about section p{margin:0;max-width:38em;color:rgba(23,21,19,.72)}
   /* cross-link to the other half of the practice */
   .cross{display:flex;align-items:center;justify-content:space-between;gap:1em;
     padding:.9em 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -1593,7 +1594,6 @@ SUB_CSS = """
     .spread .shot{position:static;aspect-ratio:4/5}
     .spread.flip .shot{order:0}
     .cols{grid-template-columns:1fr;gap:3vh}
-    .offer li{grid-template-columns:1fr;gap:.25em}
     .foot{grid-template-columns:1fr;gap:3vh}
     .bar nav{gap:1.1em}
   }
@@ -1623,7 +1623,7 @@ def sub_page(title, body, current):
     <a href="https://www.linkedin.com/in/iamjonathantait/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
   <div><h3>Enquiries</h3><a href="mailto:{site['email']}">{site['email']}</a></div>
   <div><h3>Based</h3><span>{html.escape(site.get('location', ''))}</span>
-    <span>&#169; {html.escape(str(datetime.date.today().year))} Jonathan Tait</span></div>
+    <span>&#169; {html.escape(str(max(2027, datetime.date.today().year)))} Jonathan Tait</span></div>
 </footer>"""
     page = """<!DOCTYPE html>
 <html lang="en">
@@ -1682,31 +1682,14 @@ groups = ''.join(
 # it. Repoint here once those pages exist and every link follows.
 PHYSICAL_HREF = '../prototype/split.html'
 
+info_rows = [*site['services'], ('Background', site['background']), ('Tools', site['tools']),
+             ('Available for', site['available']), ('Languages', site['languages'])]
 info_body = f"""
 <main class="spread">
-  <div>
+  <div class="about">
     <h1 class="say">{html.escape(site['hero_headline'])}</h1>
-    <p class="lede">{html.escape(site['hero_lede'])}</p>
-    <ul class="offer">{''.join(f'<li><h2>{html.escape(n)}</h2><p>{html.escape(d)}</p></li>' for n, d in site['services'])}</ul>
-    <div class="cols">
-      <div>
-        <h3>Bio</h3>
-        <p>{html.escape(bio_project['summary'])}</p>
-        <p>{html.escape(bio_project['overview_text'])}</p>
-        <h3>Background</h3>
-        <p>{html.escape(site['background'])}</p>
-        <h3>Tools</h3>
-        <p>{html.escape(site['tools'])}</p>
-      </div>
-      <div class="side">
-        <h3>Available for</h3>
-        <ul><li>{html.escape(site['available'])}</li></ul>
-        <h3>Languages</h3>
-        <ul>{''.join(f'<li>{html.escape(x)}</li>' for x in re.split(r', (?=German)', site['languages']))}</ul>
-        <h3>Based</h3>
-        <ul><li>{html.escape(site.get('location', ''))}</li></ul>
-      </div>
-    </div>
+    <div class="lede">{''.join(f'<p>{html.escape(x, quote=False)}</p>' for x in site['about'])}</div>
+    {''.join(f'<section><h2>{html.escape(n)}</h2><p>{html.escape(d)}</p></section>' for n, d in info_rows)}
   </div>
   <figure class="shot"><img src="{html.escape(root_url(thumb_url(bio_project['thumb'])), quote=True)}"
     alt="{html.escape(bio_project['title'], quote=True)}" loading="lazy"></figure>
