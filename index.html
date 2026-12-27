@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Jonathan Tait, Generative AI Creative Technologist · Digital</title>
-<meta name="description" content="Portfolio of Jonathan Tait: cinematic direction, AI-assisted campaign production, generative worldbuilding, and selected work.">
+<title>Jonathan Tait, Generative AI Artist, Düsseldorf</title>
+<meta name="description" content="Generative AI Artist in Düsseldorf. AI product and fashion imagery and AI video for brands: real product, AI-built scenes, compositing and retouching by hand. ComfyUI, Higgsfield, FLORA.">
 <link rel='preconnect' href='https://fonts.googleapis.com' />
 <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin />
 <link href='https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap' rel='stylesheet' />
@@ -72,8 +72,17 @@
   .ui a,.ui button{pointer-events:auto}
 
   .mark{position:absolute; top:var(--pad); left:var(--pad); font-weight:500; letter-spacing:.08em}
-  .tagline{position:absolute; top:var(--pad); left:50%; transform:translateX(-50%);
-    display:flex; gap:.6em; align-items:center; white-space:nowrap}
+  /* who and what, readable at a glance; sentence case against the small caps */
+  .intro{position:absolute; top:calc(var(--pad) + 7vh); left:var(--pad); max-width:min(44rem,56vw);
+    text-transform:none; letter-spacing:0}
+  .intro::before{content:''; position:absolute; z-index:-1; inset:-22vh -14vw -9vh -6vw;
+    background:radial-gradient(closest-side,rgba(0,0,0,.5),rgba(0,0,0,0))}
+  .intro h1{margin:0; font-weight:400; font-size:clamp(34px,4.2vw,84px); line-height:1.02; letter-spacing:-.025em}
+  .intro p{margin:1em 0 0; font-size:clamp(15px,1.2vw,24px); line-height:1.45; max-width:34em}
+  .intro ul{margin:1.3em 0 0; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:.5em .6em}
+  .intro li{padding:.45em .9em; border:1px solid rgba(255,255,255,.55); border-radius:99px;
+    background:rgba(0,0,0,.28); font-size:clamp(12px,.92vw,18px)}
+  .intro .kw{max-width:none; font-size:var(--sm); text-transform:uppercase; letter-spacing:.04em; opacity:.85}
   .count{position:absolute; top:var(--pad); right:var(--pad); font-variant-numeric:tabular-nums}
 
   /* the editorial bar, the whole row is the link to the project */
@@ -105,7 +114,8 @@
 
   @media (max-width:760px){
     :root{--pad:5vw; --sm:12px; --lg:17px}
-    .tagline{display:none}
+    .intro{top:calc(var(--pad) + 60px); right:var(--pad); max-width:none}
+    .intro .kw{font-size:11px}
     /* the gesture hint and the counter both go: the meta bar already shows the
        index, and touch users do not need to be told to scroll */
     .hint{display:none}
@@ -142,11 +152,16 @@
 </head>
 <body>
 
-<div class="film"><div class="parallax" id="px"><div class="slide" data-i="0"><div class="tri"><video data-src="/assets/video/hero/patriot.mp4" data-poster="generated-gallery-thumbs/jeep-apparel-tri-00-8836dccef340-w900.jpg" muted loop playsinline preload="none"></video><video data-src="/assets/video/hero/citylitedress.mp4" data-poster="generated-gallery-thumbs/jeep-apparel-tri-01-985b260886e4-w900.jpg" muted loop playsinline preload="none"></video><video data-src="/assets/video/hero/gladiator.mp4" data-poster="generated-gallery-thumbs/jeep-apparel-tri-02-0fde3f958923-w900.jpg" muted loop playsinline preload="none"></video></div></div><div class="slide" data-i="1"><video data-src="/assets/video/eatwithemma-poachedegg.mp4" data-poster="generated-gallery-thumbs/eatwithemma-00-9857dcc98b60-w1280.jpg" muted loop playsinline preload="none"></video></div><div class="slide" data-i="2"><img data-src="/assets/stills/spp-hero.jpg" data-poster="/assets/stills/spp-hero.jpg" alt=""></div><div class="slide" data-i="3"><img data-src="/assets/stills/the-reunion-07.jpg" data-poster="/assets/stills/the-reunion-08.jpg" alt=""></div><div class="slide" data-i="4"><img data-src="/assets/stills/invisi-merino-hero.jpg" data-poster="/assets/stills/invisi-merino-hero.jpg" alt=""></div><div class="slide" data-i="5"><img data-src="/assets/stills/ibh-mens-fashion-07.jpg" data-poster="/assets/stills/ibh-mens-fashion-04.jpg" alt=""></div><div class="slide" data-i="6"><video data-src="/assets/video/ibh-canned-refreshment-14.mp4" data-poster="generated-gallery-thumbs/ibh-canned-refreshment-00-4ea3a3421eab-w1280.jpg" muted loop playsinline preload="none"></video></div><div class="slide" data-i="7"><video data-src="/assets/video/ibh-frozen-yoghurt-14.mp4" data-poster="generated-gallery-thumbs/ibh-frozen-yoghurt-00-dd1fcc1aca08-w1280.jpg" muted loop playsinline preload="none"></video></div><div class="slide" data-i="8"><img data-src="/assets/stills/carrol-boyes-02.jpg" data-poster="/assets/stills/carrol-boyes-02.jpg" alt=""></div><div class="slide" data-i="9"><img data-src="/assets/stills/dividuum-01.jpg" data-poster="/assets/stills/dividuum-02.jpg" alt=""></div></div></div>
+<div class="film"><div class="parallax" id="px"><div class="slide" data-i="0"><div class="tri"><video data-src="/assets/video/hero/patriot.mp4" data-poster="generated-gallery-thumbs/jeep-apparel-tri-00-8836dccef340-w900.jpg" muted loop playsinline preload="none"></video><video data-src="/assets/video/hero/citylitedress.mp4" data-poster="generated-gallery-thumbs/jeep-apparel-tri-01-985b260886e4-w900.jpg" muted loop playsinline preload="none"></video><video data-src="/assets/video/hero/gladiator.mp4" data-poster="generated-gallery-thumbs/jeep-apparel-tri-02-0fde3f958923-w900.jpg" muted loop playsinline preload="none"></video></div></div><div class="slide" data-i="1"><video data-src="/assets/video/eatwithemma-poachedegg.mp4" data-poster="generated-gallery-thumbs/eatwithemma-00-9857dcc98b60-w1280.jpg" muted loop playsinline preload="none"></video></div><div class="slide" data-i="2"><img data-src="/assets/stills/invisi-merino-hero.jpg" data-poster="/assets/stills/invisi-merino-hero.jpg" alt=""></div><div class="slide" data-i="3"><img data-src="/assets/stills/carrol-boyes-02.jpg" data-poster="/assets/stills/carrol-boyes-02.jpg" alt=""></div><div class="slide" data-i="4"><img data-src="/assets/stills/frwy-13.jpg" data-poster="/assets/stills/frwy-02.jpg" alt=""></div><div class="slide" data-i="5"><video data-src="/assets/video/takomo-putter.mp4" data-poster="generated-gallery-thumbs/takomo-00-c8816eac09e8-w1280.jpg" muted loop playsinline preload="none"></video></div><div class="slide" data-i="6"><img data-src="/assets/stills/mikey-12.jpg" alt=""></div></div></div>
 
 <div class="ui">
   <div class="mark">Jonathan Tait</div>
-  <div class="tagline"><span>Cinematic direction, AI-assisted campaign production, and generative worldbuilding</span></div>
+  <div class="intro">
+    <h1>Generative AI Artist</h1>
+    <p>I make product and fashion campaigns for brands, in stills and video. Your product stays real. I build the scene, cast and light around it with AI, then finish every frame by hand.</p>
+    <ul><li>AI product imagery</li><li>AI fashion imagery</li><li>AI video</li><li>Compositing and retouching</li></ul>
+    <p class="kw">ComfyUI / Available for permanent roles and freelance / Düsseldorf</p>
+  </div>
   <div class="count"><span id="cNow">01</span> &#8202;/&#8202; <span id="cAll">01</span></div>
 
   <a class="bar" id="bar" href="#">
@@ -170,7 +185,7 @@
 
 <script>
 (() => {
-  const META = [{"n": "01", "tag": "Commercial / apparel", "title": "Jeep Apparel", "year": "2025/6", "href": "projects/jeep-apparel.html"}, {"n": "02", "tag": "Food / tabletop", "title": "EatWithEmma Director's Showreel", "year": "2026", "href": "projects/eatwithemma.html"}, {"n": "03", "tag": "Sports tech / product", "title": "Swing Path Pro", "year": "2025/6", "href": "projects/swing-path-pro.html"}, {"n": "04", "tag": "Atmosphere / narrative", "title": "The Reunion", "year": "2026", "href": "projects/the-reunion.html"}, {"n": "05", "tag": "Lifestyle / performance", "title": "Invisi Merino", "year": "2026", "href": "projects/invisi-merino.html"}, {"n": "06", "tag": "Editorial / menswear", "title": "I/B/H Mens Fashion", "year": "2026", "href": "projects/ibh-mens-fashion.html"}, {"n": "07", "tag": "Beverage / launch", "title": "I/B/H Canned Refreshment", "year": "2026", "href": "projects/ibh-canned-refreshment.html"}, {"n": "08", "tag": "Food / playful brand", "title": "I/B/H Frozen Yoghurt", "year": "2026", "href": "projects/ibh-frozen-yoghurt.html"}, {"n": "09", "tag": "Object / premium product", "title": "Carrol Boyes", "year": "2025", "href": "projects/carrol-boyes.html"}, {"n": "10", "tag": "Concept / digital world", "title": "Dividuum", "year": "2025", "href": "projects/dividuum.html"}];
+  const META = [{"n": "01", "tag": "Commercial / apparel", "title": "Jeep Apparel", "year": "2025/6", "href": "projects/jeep-apparel.html"}, {"n": "02", "tag": "Food / tabletop", "title": "EatWithEmma Director's Showreel", "year": "2026", "href": "projects/eatwithemma.html"}, {"n": "03", "tag": "Lifestyle / performance", "title": "Invisi Merino", "year": "2026", "href": "projects/invisi-merino.html"}, {"n": "04", "tag": "Object / premium product", "title": "Carrol Boyes", "year": "2025", "href": "projects/carrol-boyes.html"}, {"n": "05", "tag": "Golf apparel / concept brand", "title": "FRWY", "year": "2026", "href": "projects/frwy.html"}, {"n": "06", "tag": "Takomo / golf spec film", "title": "Faranin the Forger", "year": "2026", "href": "projects/takomo.html"}, {"n": "07", "tag": "13 projects", "title": "All projects", "year": "", "href": "projects.html"}];
   const slides = [...document.querySelectorAll('.slide')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const bar = document.getElementById('bar');

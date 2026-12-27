@@ -157,19 +157,6 @@ def render_gallery_thumbs(items, title):
     return ''.join(buttons)
 
 
-def render_project_notes(p):
-    blocks = [
-        ('Project intent', p.get('intent_text')),
-        ('Production approach', p.get('approach_text')),
-        ('Visual language', p.get('portfolio_text')),
-        ('Outcome', p.get('next_text')),
-    ]
-    return ''.join(
-        f"<div class='note-item'><span class='label'>{html.escape(label)}</span><p>{html.escape(copy)}</p></div>"
-        for label, copy in blocks if copy
-    )
-
-
 def wrap_words(text):
     """Wrap each word for the staggered hero reveal."""
     out = []
@@ -335,7 +322,6 @@ def render_bio_profile_page(p):
     <div class='eyebrow'>{html.escape(p['tag'])}</div>
     <h1 style='max-width:12ch'>{html.escape(p['title'])}</h1>
     <p>{html.escape(p['summary'])}</p>
-    <p>{html.escape(p['hero_text'])}</p>
     <p>{html.escape(p['overview_text'])}</p>
     {bio_extra_paragraph}
     <div style='display:flex;gap:12px;flex-wrap:wrap'>
@@ -401,7 +387,7 @@ project_css = """
   .pstack{position:absolute;top:var(--pad);left:50%;transform:translateX(-50%);
     text-align:center;display:grid;gap:.25em;white-space:nowrap}
   .pcred{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(var(--pad) + 1vh);
-    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5vw;max-width:1100px}
+    display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:1.8vw}
   .pcred .k{opacity:.66;margin-bottom:.5em}
   .pcred .v{font-size:clamp(13px,.95vw,17px);line-height:1.4}
 
@@ -414,6 +400,11 @@ project_css = """
   /* ---- lede ---- */
   .lede{padding:14vh var(--pad) 10vh;max-width:1240px;margin:0 auto}
   .lede p{margin:0;font-size:clamp(19px,1.65vw,30px);line-height:1.34;letter-spacing:-.01em}
+
+  .lede .btn{display:inline-block;margin-top:2em;padding:.95em 1.5em;border:1px solid var(--ink);
+    font-size:clamp(13px,.95vw,17px);transition:background .35s var(--out),color .35s var(--out)}
+  .lede .btn:hover,.lede .btn:focus-visible{background:var(--ink);color:var(--bg)}
+  .lede p.note{margin-top:1.6em;font-size:clamp(13px,.95vw,17px);line-height:1.5;letter-spacing:0;color:rgba(24,24,24,.7)}
 
   /* ---- alternating blocks ---- */
   .blk{padding:6vh var(--pad);display:grid;gap:2vw 3vw;align-items:center;
@@ -436,6 +427,9 @@ project_css = """
     width:auto;height:auto;max-width:100%;max-height:78svh}
   /* a pair shares the column, so each needs to sit shorter to stay in frame */
   .blk .m.pair video,.blk .m.pair img{max-height:66svh}
+  /* widescreen film frames read tiny side by side, so a pair stacks instead */
+  .blk.cine .m{grid-auto-flow:row;gap:1vw}
+  .blk.cine .m.pair img{max-height:calc(39svh - .5vw)}
   /* landscape clips: a video has no intrinsic size until its metadata loads,
      so give it one, capped so a short window still sees the whole frame */
   .blk.wide .m video{width:min(100%, calc(78svh * 16 / 9));height:auto;
@@ -527,7 +521,10 @@ project_css = """
 
   @media (max-width:860px){
     :root{--pad:5vw}
-    .pstack{display:none}
+    /* the title was hidden on phones, leaving the page unnamed */
+    .pstack{position:static;transform:none;display:block;text-align:left;white-space:normal;
+      padding:3.5vh var(--pad) 0;font-size:24px;text-transform:none;letter-spacing:-.01em}
+    .pstack span:not(:first-child){display:none}
     /* On a phone the hero stops being a cropped full-bleed frame and simply
        shows the picture. A landscape still cover-fitted into a portrait screen
        survives at about a quarter of its width, which destroys the composition;
@@ -540,7 +537,7 @@ project_css = """
     .pui{position:static;color:var(--ink);text-shadow:none}
     .ptop{position:absolute;top:var(--pad);left:var(--pad);right:var(--pad);
       color:#fff;text-shadow:0 1px 20px rgba(0,0,0,.55);z-index:3}
-    .pcred{position:static;padding:3.5vh var(--pad) 0;grid-template-columns:1fr;gap:1.1em}
+    .pcred{position:static;padding:3.5vh var(--pad) 0;grid-auto-flow:row;gap:1.1em}
     /* No grid on a phone. Grid placement is what allowed the copy and the
        media to share a cell; plain block flow cannot overlap, and the media
        sits above its text in DOM order. */
@@ -703,16 +700,14 @@ __HEAD__
       <span>__YEAR__</span>
     </div>
     <div class="pcred">
-      <div><div class="k lbl">Role</div><div class="v">__ROLE__</div></div>
-      <div><div class="k lbl">Focus</div><div class="v">__TAG__</div></div>
-      <div><div class="k lbl">Year</div><div class="v">__YEAR__</div></div>
+      __FACTS__
     </div>
   </div>
 </header>
 
 __FILM__
 
-<section class="lede"><p class="rv">__LEDE__</p></section>
+<section class="lede"><p class="rv">__LEDE__</p>__AFTER__</section>
 
 __BLOCKS__
 
@@ -796,7 +791,7 @@ for idx, p in enumerate(visible_projects):
 
     # pair the written sections with gallery media, alternating side each time
     sections = [(k, p.get(f'{k}_text', '')) for k in
-                ('brief', 'approach', 'outcome', 'intent', 'portfolio', 'credits')]
+                ('brief', 'approach', 'outcome', 'credits')]
     sections = [(k, v) for k, v in sections if v]
 
     # motion up top, stills through the body, motion again at the foot, so the
@@ -864,7 +859,7 @@ for idx, p in enumerate(visible_projects):
         pair = ' pair' if len(items) > 1 else ''
         media = f"<div class='m{pair} rv'>{cells}</div>" if items else ''
         flip = ' flip' if i % 2 else ''
-        wide = ' wide' if motion else ''
+        wide = ' wide' if motion else ' cine' if p.get('widescreen') else ''
         blocks.append(
             f"<section class='blk{flip}{wide}'>{media}"
             f"<div class='t rv'><div class='k lbl'>{html.escape(key.title())}</div>"
@@ -907,6 +902,18 @@ for idx, p in enumerate(visible_projects):
         )
 
     year = p.get('year', '')
+    # a bare "None" says nothing that Type: Self-initiated does not already say
+    client = '' if p.get('client') == 'None' else p.get('client')
+    facts = ''.join(
+        f'<div><div class="k lbl">{k}</div><div class="v">{html.escape(v)}</div></div>'
+        for k, v in (('Client', client), ('With', p.get('with')), ('Type', p.get('type')),
+                     ('Role', p.get('role_text')), ('Tools', p.get('tools')), ('Year', year)) if v)
+    after = ''
+    if p.get('link'):
+        after += (f"<a class='btn' href='{html.escape(p['link']['href'], quote=True)}' target='_blank' "
+                  f"rel='noopener noreferrer'>{html.escape(p['link']['label'])}</a>")
+    if p.get('note'):
+        after += f"<p class='note'>{html.escape(p['note'])}</p>"
     page = PROJECT_TMPL
     for k, v in {
         '__TITLE__': html.escape(p['title'], quote=True),
@@ -917,7 +924,8 @@ for idx, p in enumerate(visible_projects):
         '__HERO__': hero_media,
         '__TAG__': html.escape(p['tag']),
         '__YEAR__': html.escape(year),
-        '__ROLE__': html.escape(p.get('role_text', '')),
+        '__FACTS__': facts,
+        '__AFTER__': after,
         '__LEDE__': linkify(html.escape(p.get('overview_text') or p['summary'])),
         '__FILM__': film_html,
         '__BLOCKS__': ''.join(blocks),
@@ -948,8 +956,12 @@ for idx, p in enumerate(visible_projects):
 
 digital_dir = root
 
+# The homepage runs a short selection ("reel": true) and closes on a slide that
+# opens the full projects page.
+reel_projects = [p for p in visible_projects if p.get('reel')]
+
 digital_slides = []
-for i, p in enumerate(visible_projects):
+for i, p in enumerate(reel_projects):
     # A project may carry media_set: several portrait clips shown as vertical
     # thirds instead of one cropped landscape frame. 9:16 footage fills a third
     # almost exactly, so nothing gets cropped away.
@@ -975,20 +987,30 @@ for i, p in enumerate(visible_projects):
         inner = f'<img data-src="{html.escape(p["media"], quote=True)}" data-poster="{poster}" alt="">'
     digital_slides.append(f'<div class="slide" data-i="{i}">{inner}</div>')
 
+digital_slides.append(
+    f'<div class="slide" data-i="{len(reel_projects)}">'
+    f'<img data-src="{html.escape(site["reel_end_still"], quote=True)}" alt=""></div>')
+
 digital_meta = json.dumps([{
     'n': f'{i + 1:02d}',
     'tag': p['tag'],
     'title': p['title'],
     'year': p.get('year', ''),
     'href': f"projects/{p['slug']}.html",
-} for i, p in enumerate(visible_projects)], ensure_ascii=False)
+} for i, p in enumerate(reel_projects)] + [{
+    'n': f'{len(reel_projects) + 1:02d}',
+    'tag': f'{len(visible_projects)} projects',
+    'title': 'All projects',
+    'year': '',
+    'href': 'projects.html',
+}], ensure_ascii=False)
 
 digital_html = """<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>__TITLE__ · Digital</title>
+<title>__TITLE__</title>
 <meta name="description" content="__DESC__">
 __HEAD__
 <style>
@@ -1051,8 +1073,17 @@ __HEAD__
   .ui a,.ui button{pointer-events:auto}
 
   .mark{position:absolute; top:var(--pad); left:var(--pad); font-weight:500; letter-spacing:.08em}
-  .tagline{position:absolute; top:var(--pad); left:50%; transform:translateX(-50%);
-    display:flex; gap:.6em; align-items:center; white-space:nowrap}
+  /* who and what, readable at a glance; sentence case against the small caps */
+  .intro{position:absolute; top:calc(var(--pad) + 7vh); left:var(--pad); max-width:min(44rem,56vw);
+    text-transform:none; letter-spacing:0}
+  .intro::before{content:''; position:absolute; z-index:-1; inset:-22vh -14vw -9vh -6vw;
+    background:radial-gradient(closest-side,rgba(0,0,0,.5),rgba(0,0,0,0))}
+  .intro h1{margin:0; font-weight:400; font-size:clamp(34px,4.2vw,84px); line-height:1.02; letter-spacing:-.025em}
+  .intro p{margin:1em 0 0; font-size:clamp(15px,1.2vw,24px); line-height:1.45; max-width:34em}
+  .intro ul{margin:1.3em 0 0; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:.5em .6em}
+  .intro li{padding:.45em .9em; border:1px solid rgba(255,255,255,.55); border-radius:99px;
+    background:rgba(0,0,0,.28); font-size:clamp(12px,.92vw,18px)}
+  .intro .kw{max-width:none; font-size:var(--sm); text-transform:uppercase; letter-spacing:.04em; opacity:.85}
   .count{position:absolute; top:var(--pad); right:var(--pad); font-variant-numeric:tabular-nums}
 
   /* the editorial bar, the whole row is the link to the project */
@@ -1084,7 +1115,8 @@ __HEAD__
 
   @media (max-width:760px){
     :root{--pad:5vw; --sm:12px; --lg:17px}
-    .tagline{display:none}
+    .intro{top:calc(var(--pad) + 60px); right:var(--pad); max-width:none}
+    .intro .kw{font-size:11px}
     /* the gesture hint and the counter both go: the meta bar already shows the
        index, and touch users do not need to be told to scroll */
     .hint{display:none}
@@ -1125,7 +1157,12 @@ __HEAD__
 
 <div class="ui">
   <div class="mark">__MARK__</div>
-  <div class="tagline"><span>__TAGLINE__</span></div>
+  <div class="intro">
+    <h1>__HEADLINE__</h1>
+    <p>__SERVICE__</p>
+    <ul>__OFFER__</ul>
+    <p class="kw">__KEYWORDS__</p>
+  </div>
   <div class="count"><span id="cNow">01</span> &#8202;/&#8202; <span id="cAll">01</span></div>
 
   <a class="bar" id="bar" href="#">
@@ -1380,7 +1417,10 @@ for key, value in {
     '__HEAD__': HEAD_HTML,
     '__SLIDES__': ''.join(digital_slides),
     '__MARK__': html.escape(site['name']),
-    '__TAGLINE__': html.escape(site['hero_lede'].split('.')[0]),
+    '__HEADLINE__': html.escape(site['hero_headline']),
+    '__SERVICE__': html.escape(site['hero_lede']),
+    '__OFFER__': ''.join(f'<li>{html.escape(name)}</li>' for name, _ in site['services']),
+    '__KEYWORDS__': html.escape(site['hero_keywords']),
     '__EMAIL__': site['email'],
     '__META__': digital_meta,
 }.items():
@@ -1421,14 +1461,15 @@ SUB_CSS = """
   .bar a:hover::after,.bar a[aria-current]::after{transform:scaleX(1);transform-origin:0 50%}
 
   /* ---- projects grid ---- */
-  .grid{padding:4vh var(--pad) 12vh;display:grid;gap:3.2vw 1.6vw;
+  .grouphead{margin:0;padding:4vh var(--pad) 0;font-weight:400;font-size:clamp(20px,1.9vw,38px);letter-spacing:-.015em}
+  .grid{padding:3vh var(--pad) 9vh;display:grid;gap:3.2vw 1.6vw;
     grid-template-columns:repeat(5,minmax(0,1fr))}
   .card figure{margin:0 0 1.1em;overflow:hidden;aspect-ratio:4/5;background:#d9d3c8}
   .card img{width:100%;height:100%;object-fit:cover;display:block;
     transform:scale(1.01);transition:transform 1s var(--out)}
   .card:hover img{transform:scale(1.07)}
   .card .yr{color:var(--mute);margin-bottom:.7em}
-  .card h2{margin:0;font-size:clamp(15px,1.15vw,26px);font-weight:400;
+  .card h3{margin:0;font-size:clamp(15px,1.15vw,26px);font-weight:400;
     text-transform:uppercase;letter-spacing:.01em;line-height:1.15}
   .card .cl{margin-top:.35em;color:var(--mute);font-size:clamp(12px,.85vw,19px);
     text-transform:uppercase}
@@ -1449,6 +1490,12 @@ SUB_CSS = """
   .cols p{margin:0 0 1.4em;font-size:clamp(13px,.95vw,18px);line-height:1.62}
   .cols li{list-style:none;font-size:clamp(13px,.95vw,18px);line-height:1.9}
   .cols ul{margin:0;padding:0}
+  .cols .side ul{margin-bottom:1.6em}
+  .offer{margin:0 0 4vh;padding:0;list-style:none;border-top:1px solid var(--line)}
+  .offer li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:1.5vw;
+    padding:.95em 0;border-bottom:1px solid var(--line);font-size:clamp(14px,1vw,20px);line-height:1.45}
+  .offer h2{margin:0;font-size:inherit;font-weight:500}
+  .offer p{margin:0;color:rgba(23,21,19,.72)}
   /* cross-link to the other half of the practice */
   .cross{display:flex;align-items:center;justify-content:space-between;gap:1em;
     padding:.9em 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -1476,6 +1523,7 @@ SUB_CSS = """
     .spread .shot{position:static;aspect-ratio:4/5}
     .spread.flip .shot{order:0}
     .cols{grid-template-columns:1fr;gap:3vh}
+    .offer li{grid-template-columns:1fr;gap:.25em}
     .foot{grid-template-columns:1fr;gap:3vh}
     .bar nav{gap:1.1em}
   }
@@ -1541,17 +1589,22 @@ __FOOT__
 
 
 # ---- projects grid
-cards = ''.join(
-    f'<a class="card" href="projects/{p["slug"]}.html">'
-    f'<figure><img src="{html.escape(root_url(thumb_url(p["thumb"])), quote=True)}" '
-    f'alt="{html.escape(p["title"], quote=True)}" loading="lazy"></figure>'
-    f'<div class="yr lbl">{html.escape(p.get("year", ""))}</div>'
-    f'<h2>{html.escape(p["title"])}</h2>'
-    f'<div class="cl">{html.escape(p["tag"])}</div></a>'
-    for p in visible_projects
-)
+def card(p):
+    return (
+        f'<a class="card" href="projects/{p["slug"]}.html">'
+        f'<figure><img src="{html.escape(root_url(thumb_url(p["thumb"])), quote=True)}" '
+        f'alt="{html.escape(p["title"], quote=True)}" loading="lazy"></figure>'
+        f'<div class="yr lbl">{html.escape(p.get("year", ""))}</div>'
+        f'<h3>{html.escape(p["title"])}</h3>'
+        f'<div class="cl">{html.escape(p["tag"])}</div></a>')
+
+
+groups = ''.join(
+    f'<h2 class="grouphead">{label}</h2>'
+    f'<section class="grid">{"".join(card(p) for p in visible_projects if p["group"] == key)}</section>'
+    for key, label in (('client', 'Client'), ('self', 'Self-initiated and collaborations')))
 (digital_dir / 'projects.html').write_text(
-    sub_page('Projects', f'<main class="grid">{cards}</main>', 'projects'), encoding='utf-8')
+    sub_page('Projects', f'<main>{groups}</main>', 'projects'), encoding='utf-8')
 
 # ---- info: statement left, still right
 # ponytail: one constant for the physical-side destination. There is no physical
@@ -1564,13 +1617,22 @@ info_body = f"""
   <div>
     <h1 class="say">{html.escape(site['hero_headline'])}</h1>
     <p class="lede">{html.escape(site['hero_lede'])}</p>
+    <ul class="offer">{''.join(f'<li><h2>{html.escape(n)}</h2><p>{html.escape(d)}</p></li>' for n, d in site['services'])}</ul>
     <div class="cols">
       <div>
-        <h3>Practice</h3>
+        <h3>Bio</h3>
         <p>{html.escape(bio_project['summary'])}</p>
         <p>{html.escape(bio_project['overview_text'])}</p>
+        <h3>Background</h3>
+        <p>{html.escape(site['background'])}</p>
+        <h3>Tools</h3>
+        <p>{html.escape(site['tools'])}</p>
       </div>
-      <div>
+      <div class="side">
+        <h3>Available for</h3>
+        <ul><li>{html.escape(site['available'])}</li></ul>
+        <h3>Languages</h3>
+        <ul>{''.join(f'<li>{html.escape(x)}</li>' for x in re.split(r', (?=German)', site['languages']))}</ul>
         <h3>Based</h3>
         <ul><li>{html.escape(site.get('location', ''))}</li></ul>
       </div>
@@ -1593,8 +1655,8 @@ contact_body = f"""
     <div class="cols">
       <div>
         <h3>Commissions</h3>
-        <p>Campaign work, cinematic direction and generative worldbuilding, from a
-        loose idea through to delivered stills and motion.</p>
+        <p>AI product and fashion campaigns, from a loose idea through to
+        delivered stills and video.</p>
         <p>Tell me what you are making, roughly when you need it, and any
         references you are working from. That is usually enough to start.</p>
       </div>
@@ -1609,5 +1671,5 @@ print(json.dumps({
     'index': str(root / 'index.html'),
     'digital': str(digital_dir / 'index.html'),
     'project_pages_written': len(visible_projects) + 1,
-    'projects_on_homepage': [p['slug'] for p in visible_projects],
+    'projects_on_homepage': [p['slug'] for p in reel_projects],
 }, indent=2))

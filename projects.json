@@ -1,32 +1,51 @@
 {
   "site": {
-    "_howto": "Site-wide settings. Hero media rotates in order. film_clip is the scroll-tied video. To add a project, copy any entry in 'projects', change the fields, and run: python rebuild_site.py Each project takes a \"year\" field shown on the reel and project page. A project may also carry \"media_set\": a list of clips shown side by side as vertical thirds on the reel. \"grid_extra\" pins extra images to the end of the grid band. \"page_media_set\" overrides the triptych on the case study page.",
-    "title": "Jonathan Tait, Generative AI Creative Technologist",
-    "description": "Portfolio of Jonathan Tait: cinematic direction, AI-assisted campaign production, generative worldbuilding, and selected work.",
+    "_howto": "Site-wide settings. Hero media rotates in order. film_clip is the scroll-tied video. To add a project, copy any entry in 'projects', change the fields, and run: python rebuild_site.py \"group\" is \"client\" or \"self\" and sets the section on the projects page. \"reel\": true puts a project on the homepage. Each project takes a \"year\" field shown on the reel and project page. A project may also carry \"media_set\": a list of clips shown side by side as vertical thirds on the reel. \"grid_extra\" pins extra images to the end of the grid band. \"page_media_set\" overrides the triptych on the case study page.",
+    "title": "Jonathan Tait, Generative AI Artist, Düsseldorf",
+    "description": "Generative AI Artist in Düsseldorf. AI product and fashion imagery and AI video for brands: real product, AI-built scenes, compositing and retouching by hand. ComfyUI, Higgsfield, FLORA.",
     "email": "tait@jonathantait.com",
-    "location": "Cape Town / Düsseldorf",
-    "hero_headline": "Generative AI Creative Technologist",
-    "hero_lede": "Cinematic direction, AI-assisted campaign production, and generative worldbuilding. Images built to feel grounded, atmospheric, and believable.",
-    "name": "Jonathan Tait"
+    "location": "Düsseldorf / Cape Town",
+    "hero_headline": "Generative AI Artist",
+    "hero_lede": "I make product and fashion campaigns for brands, in stills and video. Your product stays real. I build the scene, cast and light around it with AI, then finish every frame by hand.",
+    "name": "Jonathan Tait",
+    "hero_keywords": "ComfyUI / Available for permanent roles and freelance / Düsseldorf",
+    "services": [
+      [
+        "AI product imagery",
+        "Your product, photographed once, then placed in new scenes that match your brand."
+      ],
+      [
+        "AI fashion imagery",
+        "Digital models and locations, built around your real garments."
+      ],
+      [
+        "AI video",
+        "Short campaign films and product clips, from first idea to final grade."
+      ],
+      [
+        "Compositing and retouching",
+        "Material, fit and branding corrected by hand until they match the real product."
+      ]
+    ],
+    "tools": "ComfyUI (local and API), Higgsfield, FLORA, Blender, Unreal Engine 5, Photoshop, Affinity, DaVinci Resolve, Premiere Pro",
+    "background": "15 years in commercial production and post-production, 14 of them as a DOP. Freelance generative AI work since 2025. More than 8,000 art pieces digitised.",
+    "languages": "English (native), German (B1, telc certified)",
+    "available": "Permanent roles and freelance projects",
+    "reel_end_still": "/assets/stills/mikey-12.jpg"
   },
   "projects": [
     {
-      "title": "Jeep Apparel",
       "slug": "jeep-apparel",
+      "title": "Jeep Apparel",
       "media_type": "video",
       "media": "/assets/video/jeep-gladiator.mp4",
       "thumb": "/assets/stills/jeep-apparel-12.jpg",
       "tag": "Commercial / apparel",
-      "summary": "Campaign-led visual development across an ongoing run of work for Jeep Apparel South Africa, built around grit, utility, and outdoor brand energy.",
-      "overview_text": "These projects are less about pure atmosphere and more about brand-world construction: building imagery that feels rugged, immediate, and aligned with Jeep Apparel's outdoor identity.",
-      "hero_text": "The work combines client-supplied product photography with AI-built environments and digital human models to create campaign-ready stills and motion.",
-      "role_text": "Visual development, environment direction, compositing logic, and campaign image generation for an ongoing branded content system.",
-      "brief_text": "Across successive campaigns, create imagery and short-form motion that extends Jeep Apparel into a larger, more cinematic outdoor lifestyle world.",
-      "outcome_text": "An adaptable production approach for stills and motion that can iterate quickly while keeping the tone cohesive across campaigns, environments, models, and product framing.",
-      "approach_text": "Garments are photographed by the client first, then carried into digitally constructed scenes where virtual talent, atmosphere, and location design are shaped around each campaign's tone. The environments move between outdoor landscape language and tighter editorial interiors depending on the visual objective.",
-      "portfolio_text": "Within these projects, we connected cinematic taste with practical brand execution. Product, styling, motion, and mood are all shaped to feel campaign-ready while still holding onto an authored visual identity.",
-      "next_text": "The result is a flexible stills-and-motion workflow built with MidJourney, generative editing tools, and DaVinci Resolve, making it possible to test multiple campaign directions without the weight of a conventional location-heavy shoot.",
-      "intent_text": "Across these projects, the aim was to build a tougher, more commercially direct campaign language around grit, utility, and outdoor brand energy.",
+      "summary": "Ongoing campaigns for Jeep Apparel South Africa: Patriot and Gladiator boots, CityLite dresses, Icon Tees and the Supporters range. The client photographs the product, and I build everything around it.",
+      "role_text": "Generative AI artist: AI environments, digital talent, compositing, motion and finishing",
+      "brief_text": "Give each range its own campaign, in stills and short video, without a location shoot for every launch.",
+      "outcome_text": "Campaign stills and video across five ranges, each with its own world and all recognisably Jeep.",
+      "approach_text": "All product is photographed by the client first. I carry it into AI-built scenes with digital talent, then composite, retouch and grade by hand so the material, fit and branding stay true to the real product.",
       "gallery": [
         {
           "type": "video",
@@ -200,11 +219,16 @@
         "/assets/stills/jeep-icontees-01.jpg",
         "/assets/stills/jeep-supporters-02.jpg",
         "/assets/stills/jeep-icontees-04.jpg"
-      ]
+      ],
+      "group": "client",
+      "reel": true,
+      "client": "Jeep Apparel South Africa",
+      "type": "Commissioned, ongoing",
+      "tools": "Midjourney, Nano Banana, Higgsfield Soul, Seedance, Kling, ComfyUI, Affinity, DaVinci Resolve"
     },
     {
-      "title": "EatWithEmma Director's Showreel",
       "slug": "eatwithemma",
+      "title": "EatWithEmma Director's Showreel",
       "media_type": "video",
       "media": "/assets/video/eatwithemma-poachedegg.mp4",
       "page_media": "/assets/video/eatwithemma-butter.mp4",
@@ -251,25 +275,167 @@
           "type": "video",
           "src": "/assets/video/eatwithemma-pies.mp4"
         }
-      ]
+      ],
+      "group": "client",
+      "reel": true,
+      "client": "Emma Wilson, director",
+      "type": "Commissioned",
+      "tools": "Nano Banana, Seedance 2.5, Affinity, DaVinci Resolve"
     },
     {
-      "title": "Swing Path Pro",
+      "slug": "invisi-merino",
+      "title": "Invisi Merino",
+      "media_type": "image",
+      "media": "/assets/stills/invisi-merino-hero.jpg",
+      "thumb": "/assets/stills/invisi-merino-hero.jpg",
+      "tag": "Lifestyle / performance",
+      "summary": "A Mother's Day campaign following women across generations through their everyday moments. Thirty stills and three films, made in roughly twenty-five hours.",
+      "role_text": "Generative AI artist: digital casting, environments, stills and motion",
+      "brief_text": "A warm, honest Mother's Day campaign on a timeline that ruled out casting, scouting and a shoot.",
+      "outcome_text": "Thirty finished images and three twenty-second films.",
+      "approach_text": "I set the tone first, then built the cast, homes and landscapes to match it. Working generatively meant several directions could be tested before settling on one, and every final was refined by hand so the set holds together.",
+      "gallery": [
+        {
+          "type": "video",
+          "src": "/assets/video/invisi-merino-14.mp4",
+          "thumb": "invisi-merino-00-e224acd2567b.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/invisi-merino-06.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/invisi-merino-09.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/invisi-merino-08.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/invisi-merino-01.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/invisi-merino-07.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/invisi-merino-11.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/invisi-merino-13.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/invisi-merino-02.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/invisi-merino-05.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/invisi-merino-04.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/invisi-merino-10.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/invisi-merino-12.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/invisi-merino-03.jpg"
+        }
+      ],
+      "year": "2026",
+      "group": "client",
+      "reel": true,
+      "client": "Invisi Merino",
+      "type": "Commissioned"
+    },
+    {
+      "slug": "carrol-boyes",
+      "title": "Carrol Boyes",
+      "media_type": "image",
+      "media": "/assets/stills/carrol-boyes-02.jpg",
+      "thumb": "/assets/stills/carrol-boyes-02.jpg",
+      "tag": "Object / premium product",
+      "summary": "A Christmas campaign for Carrol Boyes. Studio photographs of the real tableware, extended into festive AI-built settings.",
+      "role_text": "Generative AI artist: environments, compositing and retouching around studio product photography",
+      "brief_text": "Place sculptural metal tableware in premium settings without changing a single product.",
+      "outcome_text": "More than one hundred images and a supporting set of videos.",
+      "approach_text": "Every frame started with a studio photograph of the real piece. The table, room and light are built around it, with reflections and shadows matched so the metal sits naturally in the scene.",
+      "gallery": [
+        {
+          "type": "image",
+          "src": "/assets/stills/carrol-boyes-06.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/carrol-boyes-04.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/carrol-boyes-02.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/carrol-boyes-09.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/carrol-boyes-10.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/carrol-boyes-05.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/carrol-boyes-01.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/carrol-boyes-11.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/carrol-boyes-08.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/carrol-boyes-03.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/carrol-boyes-07.jpg"
+        }
+      ],
+      "year": "2025",
+      "group": "client",
+      "reel": true,
+      "client": "Carrol Boyes",
+      "type": "Commissioned",
+      "tools": "Midjourney, Nano Banana, Qwen Edit, Photoshop"
+    },
+    {
       "slug": "swing-path-pro",
+      "title": "Swing Path Pro",
       "media_type": "image",
       "media": "/assets/stills/spp-hero.jpg",
       "thumb": "/assets/stills/spp-hero.jpg",
       "tag": "Sports tech / product",
-      "summary": "Ongoing visual development for a golf training product, built around clarity, movement, and product understanding.",
-      "overview_text": "Swing Path Pro is about building a visual language for a training device without losing the sense of polish or authored composition present elsewhere in the site.",
-      "hero_text": "This page shifts away from mystique and toward usefulness, showing how the same image-making discipline can support a more functional product story.",
-      "role_text": "Product visual development, motion testing, supporting image generation, website design and build, and ongoing system refinement.",
-      "brief_text": "Create a growing image and motion library that explains the product clearly while staying aligned with the evolving quality of contemporary generative tools.",
-      "outcome_text": "An expanding product-world asset set that helps communicate movement, positioning, and capability with more clarity than a pure mood-led treatment would allow. The resulting site is live at www.swingpathpro.com.",
-      "approach_text": "The product is animated in Blender to explore movement and positional logic, while supporting imagery is developed through tools such as MidJourney and Nano Banana Pro. The whole process is AI-assisted end to end, extending past the imagery into the design and build of the product site itself. The direction has remained intentionally measured, allowing the image system to improve alongside the underlying model quality.",
-      "portfolio_text": "In this project, the visual language is shaped around clarity, product understanding, and performance storytelling. The work stays considered and composed, but it is designed to support comprehension rather than mystique.",
-      "next_text": "The result is an evolving image and motion library that can mature with the product itself, using restraint and consistency rather than novelty for novelty’s sake.",
-      "intent_text": "In this project, the aim was to build a clearer and more functional product language that could communicate movement, positioning, and utility without losing visual polish.",
+      "summary": "Images, animation and a website for a golf swing trainer, built to show how it works at a glance.",
+      "role_text": "Product animation, AI imagery, web design and AI-assisted development",
+      "brief_text": "Explain a mechanical training aid clearly enough that a golfer understands it before trying it.",
+      "outcome_text": "A growing product library and a live site at www.swingpathpro.com.",
+      "approach_text": "The product is animated in Blender so its movement and positions are accurate. AI imagery puts it on the course and the range, and the same visuals carry through the website.",
       "gallery": [
         {
           "type": "image",
@@ -340,177 +506,207 @@
           "src": "/assets/stills/swing-path-pro-08.jpg"
         }
       ],
-      "year": "2025/6"
+      "year": "2025/6",
+      "group": "client",
+      "client": "Swing Path Pro",
+      "type": "Commissioned, ongoing",
+      "tools": "Blender, Midjourney, Nano Banana Pro, Seedance, Photoshop, Claude Code"
     },
     {
-      "title": "The Reunion",
-      "slug": "the-reunion",
+      "slug": "frwy",
+      "title": "FRWY",
       "media_type": "image",
-      "media": "/assets/stills/the-reunion-07.jpg",
-      "thumb": "/assets/stills/the-reunion-08.jpg",
-      "tag": "Atmosphere / narrative",
-      "summary": "A short cinematic study of longing, memory, and the tension of something almost remembered.",
-      "overview_text": "The project began with a voiceover about longing, memory, and the feeling of searching for something just beyond reach. From there, the film was shaped as an emotional sequence first and a narrative explanation second.",
-      "hero_text": "Built from a simple voiceover and allowed to unfold through image-making, the piece moves like a memory rather than a fixed storyboard.",
-      "role_text": "Concept development, visual worldbuilding, image generation, and sequence construction for an experimental short.",
-      "brief_text": "Create a quiet cinematic piece that could hold emotional tension without over-explaining itself, allowing atmosphere and pacing to carry the meaning.",
-      "outcome_text": "A restrained short film where the final emotional arc emerges through accumulation, ending in a reunion that feels more psychological than literal.",
-      "approach_text": "The project began with a voiceover that established tone and emotional direction. From there, still images were developed in MidJourney and gradually extended into a sequence, with new scenes introduced to bridge transitions and let the narrative reveal itself over time.",
-      "portfolio_text": "In this project, the visual language leans into atmosphere, tonal restraint, and slow emotional pacing. The imagery is allowed to breathe, giving the piece a sense of authorship that sits apart from more overtly campaign-led work.",
-      "next_text": "The result is a short film built through a hybrid workflow spanning MidJourney, NanoBanana, ComfyUI, and DaVinci Resolve, where exploration remained part of the method rather than something hidden behind the finish.",
-      "intent_text": "In this project, the aim was to build a cinematic piece where atmosphere, pacing, and restraint could carry the emotional weight before any explanation arrived.",
+      "media": "/assets/stills/frwy-13.jpg",
+      "thumb": "/assets/stills/frwy-02.jpg",
+      "tag": "Golf apparel / concept brand",
+      "link": {
+        "href": "https://frwy-site.vercel.app",
+        "label": "Visit the FRWY site"
+      },
+      "grid": [
+        "/assets/stills/frwy-07.jpg",
+        "/assets/stills/frwy-08.jpg",
+        "/assets/stills/frwy-09.jpg",
+        "/assets/stills/frwy-10.jpg",
+        "/assets/stills/frwy-11.jpg",
+        "/assets/stills/frwy-12.jpg"
+      ],
+      "gallery": [
+        {
+          "type": "image",
+          "src": "/assets/stills/frwy-01.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/frwy-02.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/frwy-03.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/frwy-04.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/frwy-22.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/frwy-24.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/frwy-05.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/frwy-13.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/frwy-19.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/frwy-14.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/frwy-23.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/frwy-20.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/frwy-15.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/frwy-06.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/frwy-16.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/frwy-21.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/frwy-17.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/frwy-18.jpg"
+        }
+      ],
+      "group": "self",
+      "reel": true,
+      "client": "None, concept brand",
+      "type": "Self-initiated",
+      "tools": "Higgsfield, FLORA, Blender, Affinity, Claude Code",
+      "role_text": "Brand identity, range design, 3D garments, campaign imagery, website and browser game (design and AI-assisted development)",
+      "year": "2026",
+      "summary": "A golf apparel brand that doesn't exist, built as if it did: logo, colour palette, eight products, three campaigns and an online shop to browse.",
+      "brief_text": "Find out how far one person can take a fashion brand with generative tools, and keep every garment identical from the product shot to the campaign.",
+      "approach_text": "Each garment was designed and locked first. Campaign images then had to follow that design, with the real logo composited in by hand wherever a model drifted. The same cast wears the range across studio, course, clubhouse and city.",
+      "outcome_text": "A complete launch in one visual language, from product pages to campaign, plus a golf game that plays in the browser.",
+      "note": "FRWY is a concept brand. Nothing on the site is for sale."
+    },
+    {
+      "slug": "takomo",
+      "title": "Faranin the Forger",
+      "media_type": "video",
+      "media": "/assets/video/takomo-putter.mp4",
+      "page_media": "/assets/video/takomo-forge.mp4",
+      "thumb": "/assets/stills/takomo-11.jpg",
+      "tag": "Takomo / golf spec film",
       "gallery": [
         {
           "type": "youtube",
-          "src": "https://www.youtube.com/embed/lqwqS_55zro",
-          "thumb": "https://i.ytimg.com/vi/lqwqS_55zro/hqdefault.jpg"
+          "src": "https://www.youtube.com/embed/XkxzqG9uels",
+          "thumb": "https://i.ytimg.com/vi/XkxzqG9uels/hqdefault.jpg"
         },
         {
           "type": "image",
-          "src": "/assets/stills/the-reunion-08.jpg"
+          "src": "/assets/stills/takomo-01.jpg"
         },
         {
           "type": "image",
-          "src": "/assets/stills/the-reunion-07.jpg"
+          "src": "/assets/stills/takomo-12.jpg"
         },
         {
           "type": "image",
-          "src": "/assets/stills/the-reunion-09.jpg"
+          "src": "/assets/stills/takomo-03.jpg"
         },
         {
           "type": "image",
-          "src": "/assets/stills/the-reunion-06.jpg"
+          "src": "/assets/stills/takomo-05.jpg"
         },
         {
           "type": "image",
-          "src": "/assets/stills/the-reunion-05.jpg"
+          "src": "/assets/stills/takomo-07.jpg"
         },
         {
           "type": "image",
-          "src": "/assets/stills/the-reunion-02.jpg"
+          "src": "/assets/stills/takomo-10.jpg"
         },
         {
           "type": "image",
-          "src": "/assets/stills/the-reunion-03.jpg"
+          "src": "/assets/stills/takomo-02.jpg"
         },
         {
           "type": "image",
-          "src": "/assets/stills/the-reunion-12.jpg"
+          "src": "/assets/stills/takomo-04.jpg"
         },
         {
           "type": "image",
-          "src": "/assets/stills/the-reunion-10.jpg"
+          "src": "/assets/stills/takomo-06.jpg"
         },
         {
           "type": "image",
-          "src": "/assets/stills/the-reunion-01.jpg"
+          "src": "/assets/stills/takomo-08.jpg"
         },
         {
           "type": "image",
-          "src": "/assets/stills/the-reunion-04.jpg"
+          "src": "/assets/stills/takomo-09.jpg"
         },
         {
           "type": "image",
-          "src": "/assets/stills/the-reunion-11.jpg"
+          "src": "/assets/stills/takomo-11.jpg"
         }
       ],
-      "year": "2026"
+      "group": "self",
+      "reel": true,
+      "client": "None, unofficial spec film made as a job application to Takomo",
+      "type": "Self-initiated",
+      "tools": "Higgsfield, Seedance, Nano Banana Pro, DaVinci Resolve, ElevenLabs",
+      "role_text": "Concept, AI video, edit, sound and grade",
+      "year": "2026",
+      "summary": "A two-minute fantasy film for a golf putter. A smith forges club after club, throws every one on the pile, and finds the right one only when he stops trying so hard.",
+      "brief_text": "Takomo's open application asked for no boring CVs. So the application was a film, set in the world of their own Forge stories.",
+      "approach_text": "The smith, the forge and the putter were each designed and locked before any video was made, so they hold from shot to shot. Every shot started from an approved still, then went through edit, sound and grade like any other film.",
+      "outcome_text": "A finished two-minute film with narration and sound design.",
+      "note": "Unofficial spec film, not commissioned by Takomo. Based on Takomo's published Forge lore. Takomo and its products belong to their owner.",
+      "widescreen": true
     },
     {
-      "title": "Invisi Merino",
-      "slug": "invisi-merino",
-      "media_type": "image",
-      "media": "/assets/stills/invisi-merino-hero.jpg",
-      "thumb": "/assets/stills/invisi-merino-hero.jpg",
-      "tag": "Lifestyle / performance",
-      "summary": "A Mother’s Day campaign for Invisi Merino built through a compressed AI-assisted production workflow.",
-      "overview_text": "The project explored how a soft, grounded campaign world could be developed quickly without sacrificing cohesion, using generative workflows to accelerate location testing, casting logic, and atmosphere design.",
-      "hero_text": "What would normally require a far slower commercial pipeline was developed here into campaign-ready stills and motion over roughly twenty-five hours.",
-      "role_text": "Campaign worldbuilding, character selection, environment development, visual refinement, and motion-led creative direction.",
-      "brief_text": "Develop a Mother’s Day campaign that feels warm, editorial, and emotionally grounded while testing how AI-assisted production can compress the timeline of a traditional commercial shoot.",
-      "outcome_text": "Thirty final images and three twenty-second cinematic videos delivered through a fast, iterative pipeline.",
-      "approach_text": "The campaign was built by first establishing tone, then refining digital characters, environments, and locations until the work aligned with the brand’s soft and grounded identity. Generative tools made it possible to test alternate worlds and styling directions quickly, without the usual bottlenecks of physical scouting and pre-production.",
-      "portfolio_text": "In this project, the visual language balances softness and polish with production efficiency. Rapid iteration was used to refine tone, unify the imagery, and open up more viable campaign directions rather than flattening the brand into sameness.",
-      "next_text": "The result is a campaign set of editorial stills and cinematic motion pieces, where AI generation and post-production are used to keep the work visually coherent while staying flexible during development.",
-      "intent_text": "In this project, the aim was to build a softer and more open campaign world that could hold warmth, lightness, and emotional clarity without losing visual discipline.",
-      "gallery": [
-        {
-          "type": "video",
-          "src": "/assets/video/invisi-merino-14.mp4",
-          "thumb": "invisi-merino-00-e224acd2567b.jpg"
-        },
-        {
-          "type": "image",
-          "src": "/assets/stills/invisi-merino-06.jpg"
-        },
-        {
-          "type": "image",
-          "src": "/assets/stills/invisi-merino-09.jpg"
-        },
-        {
-          "type": "image",
-          "src": "/assets/stills/invisi-merino-08.jpg"
-        },
-        {
-          "type": "image",
-          "src": "/assets/stills/invisi-merino-01.jpg"
-        },
-        {
-          "type": "image",
-          "src": "/assets/stills/invisi-merino-07.jpg"
-        },
-        {
-          "type": "image",
-          "src": "/assets/stills/invisi-merino-11.jpg"
-        },
-        {
-          "type": "image",
-          "src": "/assets/stills/invisi-merino-13.jpg"
-        },
-        {
-          "type": "image",
-          "src": "/assets/stills/invisi-merino-02.jpg"
-        },
-        {
-          "type": "image",
-          "src": "/assets/stills/invisi-merino-05.jpg"
-        },
-        {
-          "type": "image",
-          "src": "/assets/stills/invisi-merino-04.jpg"
-        },
-        {
-          "type": "image",
-          "src": "/assets/stills/invisi-merino-10.jpg"
-        },
-        {
-          "type": "image",
-          "src": "/assets/stills/invisi-merino-12.jpg"
-        },
-        {
-          "type": "image",
-          "src": "/assets/stills/invisi-merino-03.jpg"
-        }
-      ],
-      "year": "2026"
-    },
-    {
-      "title": "I/B/H Mens Fashion",
       "slug": "ibh-mens-fashion",
+      "title": "I/B/H Mens Fashion",
       "media_type": "image",
       "media": "/assets/stills/ibh-mens-fashion-07.jpg",
       "thumb": "/assets/stills/ibh-mens-fashion-04.jpg",
       "tag": "Editorial / menswear",
-      "summary": "A self-initiated menswear concept from the INSERT BRAND HERE sandbox, built with the posture of a real commercial brief.",
-      "overview_text": "INSERT BRAND HERE functions as a live laboratory for fully digital campaign building. The work is treated seriously, following the same arc a commercial job would: concept, iteration, image-world building, refinement, and final stills or motion.",
-      "hero_text": "This series is where fashion image-making, casting logic, environment design, and campaign structure are tested without waiting for a client brief to authorise the experiment.",
-      "role_text": "Concept creation, visual direction, casting logic, environment design, and finishing across a self-initiated menswear campaign study.",
-      "brief_text": "Build a fully digital menswear campaign world that feels premium, authored, and commercially plausible.",
-      "outcome_text": "A disciplined editorial-fashion study that expands the portfolio’s luxury and silhouette-led range while remaining part of an ongoing experimental series.",
-      "approach_text": "Each INSERT BRAND HERE piece follows a recognisable commercial structure: develop a concept, explore model and location types, build digital characters and environments, place product, refine the visual language, and resolve the work into stills and short cinematic sequences.",
-      "portfolio_text": "In this project, the visual language leans on editorial restraint, silhouette, and image hierarchy rather than over-explanation. The emphasis stays on fashion authority, luxury posture, and controlled composition.",
-      "next_text": "The result is a self-initiated fashion study that treats experimentation as part of the authored practice, not as material that only becomes valid once attached to a client brief.",
-      "intent_text": "In this project, the aim was to build a menswear campaign world that feels controlled, premium, and commercially believable inside the INSERT BRAND HERE sandbox.",
+      "summary": "A menswear campaign for a brand that isn't there. INSERT BRAND HERE is a series of spec campaigns, each made to the standard of a real brief.",
+      "role_text": "Concept, digital casting, environments, stills, motion and finishing",
+      "brief_text": "Build a premium menswear campaign with no product, cast or location to start from.",
+      "outcome_text": "A set of campaign stills and a short film.",
+      "approach_text": "It follows the order of a real job: concept, casting, location, styling, then stills and film. The focus is on silhouette, cloth and a cast that stays the same from frame to frame.",
       "gallery": [
         {
           "type": "youtube",
@@ -566,25 +762,24 @@
           "src": "/assets/stills/ibh-mens-fashion-02.jpg"
         }
       ],
-      "year": "2026"
+      "year": "2026",
+      "group": "self",
+      "client": "None, spec campaign",
+      "type": "Self-initiated",
+      "tools": "Nano Banana, Higgsfield"
     },
     {
-      "title": "I/B/H Canned Refreshment",
       "slug": "ibh-canned-refreshment",
+      "title": "I/B/H Canned Refreshment",
       "media_type": "video",
       "media": "/assets/video/ibh-canned-refreshment-14.mp4",
       "thumb": "/assets/stills/ibh-canned-refreshment-01.jpg",
       "tag": "Beverage / launch",
-      "summary": "A consumer-facing launch concept from the INSERT BRAND HERE series, shaped around speed, appetite, and punchier brand energy.",
-      "overview_text": "Although it sits inside the same INSERT BRAND HERE framework, this project pushes toward launch-world commercial energy: faster reads, clearer appetite appeal, and more direct persuasion.",
-      "hero_text": "This is the more immediate, product-led side of the sandbox: a space to test how generative workflows can drive packaging-first campaign imagery with stronger consumer-commercial cadence.",
-      "role_text": "Concept creation, pack-world visual direction, digital environment development, and campaign image exploration within a self-initiated test series.",
-      "brief_text": "Build a beverage campaign concept that feels sharp, flavour-led, and commercially legible at first glance.",
-      "outcome_text": "A more energetic consumer-commercial chapter that broadens the portfolio beyond fashion and atmosphere into packaging and launch logic.",
-      "approach_text": "Like the rest of the sandbox, the work follows a commercial progression from concept to iterations, model and location testing, environment building, product placement, and final still or motion execution. Here, that process is biased toward speed, contrast, and product-first readability.",
-      "portfolio_text": "In this project, the visual language moves toward appetite appeal, product clarity, and launch-world pace. The work stays polished, but it is shaped to read faster and feel more immediately consumer-facing.",
-      "next_text": "The result is a beverage concept that extends the INSERT BRAND HERE series into a sharper launch-oriented space, using the visible product cues and pacing of the work itself to define the project more specifically.",
-      "intent_text": "In this project, the aim was to build a faster, more product-led campaign language around flavour, packaging, and immediate commercial energy.",
+      "summary": "A drinks launch from the INSERT BRAND HERE series, with the can as the hero.",
+      "role_text": "Concept, pack visuals, environments, stills and motion",
+      "brief_text": "Make a canned drink look cold, bright and worth picking up at first glance.",
+      "outcome_text": "Launch stills and short video clips.",
+      "approach_text": "The can leads every frame. Setting, colour and pace are built around it, and the pack stays readable throughout.",
       "gallery": [
         {
           "type": "video",
@@ -644,25 +839,23 @@
           "src": "/assets/stills/ibh-canned-refreshment-11.jpg"
         }
       ],
-      "year": "2026"
+      "year": "2026",
+      "group": "self",
+      "client": "None, spec campaign",
+      "type": "Self-initiated"
     },
     {
-      "title": "I/B/H Frozen Yoghurt",
       "slug": "ibh-frozen-yoghurt",
+      "title": "I/B/H Frozen Yoghurt",
       "media_type": "video",
       "media": "/assets/video/ibh-frozen-yoghurt-14.mp4",
       "thumb": "/assets/stills/ibh-frozen-yoghurt-11.jpg",
       "tag": "Food / playful brand",
-      "summary": "A lighter, more playful INSERT BRAND HERE concept built around warmth, appetite, and consumer-friendly tone.",
-      "overview_text": "Frozen Yoghurt pushes the INSERT BRAND HERE sandbox toward softness and approachability, giving the portfolio a food-led chapter that still feels visually composed.",
-      "hero_text": "Where some of the portfolio leans sculptural or moody, this page opens the emotional range with something brighter, friendlier, and more overtly accessible.",
-      "role_text": "Concept creation, brand-world visual direction, environment development, and campaign image exploration within a self-initiated series.",
-      "brief_text": "Develop a playful food-commercial concept that feels polished, appetite-led, and emotionally open rather than overly stylised.",
-      "outcome_text": "A warmer, more inviting commercial study that broadens the portfolio’s tone without sacrificing compositional control.",
-      "approach_text": "The same underlying INSERT BRAND HERE framework is used here: concept, iteration, worldbuilding, product integration, and finishing, but the execution leans toward brightness, softness, and a more playful persuasive rhythm.",
-      "portfolio_text": "In this project, the visual language is built around brightness, softness, and a more inviting persuasive rhythm. The polish comes through charm, clarity, and appetite-led imagery rather than severity.",
-      "next_text": "The result is a lighter commercial chapter within the INSERT BRAND HERE series, framed here through the specific tone, colour, and appetite cues visible in the work itself.",
-      "intent_text": "In this project, the aim was to build a warmer, more playful food-commercial world without losing the compositional control of the wider portfolio.",
+      "summary": "The bright one. A frozen yoghurt campaign from the INSERT BRAND HERE series.",
+      "role_text": "Concept, environments, stills and motion",
+      "brief_text": "Make a food campaign that feels playful and still looks good enough to eat.",
+      "outcome_text": "Campaign stills and short video clips.",
+      "approach_text": "Soft light, clean colour and texture you can almost taste. The product stays the focus while the world around it has some fun.",
       "gallery": [
         {
           "type": "video",
@@ -722,90 +915,171 @@
           "src": "/assets/stills/ibh-frozen-yoghurt-08.jpg"
         }
       ],
-      "year": "2026"
+      "year": "2026",
+      "group": "self",
+      "client": "None, spec campaign",
+      "type": "Self-initiated",
+      "tools": "Higgsfield, Qwen, Affinity"
     },
     {
-      "title": "Carrol Boyes",
-      "slug": "carrol-boyes",
-      "media_type": "image",
-      "media": "/assets/stills/carrol-boyes-02.jpg",
-      "thumb": "/assets/stills/carrol-boyes-02.jpg",
-      "tag": "Object / premium product",
-      "summary": "A premium object-led campaign world built around sculptural tableware, ritual, and digitally extended product storytelling.",
-      "overview_text": "This project begins with tangible product truth and then carefully expands outward, using digital construction to create still-life scenes that feel atmospheric without losing object integrity.",
-      "hero_text": "Real product photography became the anchor for a larger hybrid AI workflow, extending the objects into atmospheres that still remained recognisably Carrol Boyes.",
-      "role_text": "Visual development, environment extension, product-world direction, and image refinement around real studio-shot product assets.",
-      "brief_text": "Create a premium visual world for sculptural tableware that balances realism, atmosphere, and recognisable brand character.",
-      "outcome_text": "More than one hundred images and a supporting video set created through a hybrid production approach rooted in real product photography.",
-      "approach_text": "Each frame began with studio-shot product photography, which was then extended into digitally built environments through a hybrid AI workflow. The emphasis stayed on material, silhouette, and ritual, allowing the objects to remain central even as the atmosphere around them grew more stylised.",
-      "portfolio_text": "In this project, the visual language stays close to material, silhouette, and finish. The work remains atmospheric, but it is shaped to respect recognisable form and the brand fidelity of the physical object.",
-      "next_text": "The result is a hybrid product story where digital extension never abandons the discipline of the physical object, allowing atmosphere to build without losing accuracy.",
-      "intent_text": "In this project, the aim was to build a premium object-led visual world where product truth and atmosphere could exist together without competing.",
+      "slug": "mikey",
+      "title": "Mikey",
+      "media_type": "video",
+      "media": "/assets/video/mikey-wings.mp4",
+      "thumb": "/assets/stills/mikey-06.jpg",
+      "tag": "Short film / character",
       "gallery": [
         {
-          "type": "image",
-          "src": "/assets/stills/carrol-boyes-06.jpg"
+          "type": "youtube",
+          "src": "https://www.youtube.com/embed/yz4VL_OnFuA",
+          "thumb": "https://i.ytimg.com/vi/yz4VL_OnFuA/hqdefault.jpg"
         },
         {
           "type": "image",
-          "src": "/assets/stills/carrol-boyes-04.jpg"
+          "src": "/assets/stills/mikey-01.jpg"
         },
         {
           "type": "image",
-          "src": "/assets/stills/carrol-boyes-02.jpg"
+          "src": "/assets/stills/mikey-03.jpg"
         },
         {
           "type": "image",
-          "src": "/assets/stills/carrol-boyes-09.jpg"
+          "src": "/assets/stills/mikey-08.jpg"
         },
         {
           "type": "image",
-          "src": "/assets/stills/carrol-boyes-10.jpg"
+          "src": "/assets/stills/mikey-10.jpg"
         },
         {
           "type": "image",
-          "src": "/assets/stills/carrol-boyes-05.jpg"
+          "src": "/assets/stills/mikey-09.jpg"
         },
         {
           "type": "image",
-          "src": "/assets/stills/carrol-boyes-01.jpg"
+          "src": "/assets/stills/mikey-12.jpg"
         },
         {
           "type": "image",
-          "src": "/assets/stills/carrol-boyes-11.jpg"
+          "src": "/assets/stills/mikey-02.jpg"
         },
         {
           "type": "image",
-          "src": "/assets/stills/carrol-boyes-08.jpg"
+          "src": "/assets/stills/mikey-04.jpg"
         },
         {
           "type": "image",
-          "src": "/assets/stills/carrol-boyes-03.jpg"
+          "src": "/assets/stills/mikey-05.jpg"
         },
         {
           "type": "image",
-          "src": "/assets/stills/carrol-boyes-07.jpg"
+          "src": "/assets/stills/mikey-06.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/mikey-07.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/mikey-11.jpg"
         }
       ],
-      "year": "2025"
+      "group": "self",
+      "client": "None",
+      "type": "Self-initiated",
+      "tools": "FLORA, Seedance, DaVinci Resolve",
+      "role_text": "Concept, AI video, edit, sound design and titles",
+      "year": "2026",
+      "summary": "The archangel Michael gets ready for work. Armour, wings, sword, and a small coffee from a very small assistant.",
+      "brief_text": "One minute, one joke, played completely straight.",
+      "approach_text": "Painterly characters and sets, built in FLORA and kept consistent across every shot. The sound does half the work: every plate of armour, wing beat and sip has its own cue, timed to the picture.",
+      "outcome_text": "A one-minute short, with versions for widescreen, portrait and vertical.",
+      "widescreen": true
     },
     {
-      "title": "Dividuum",
+      "slug": "the-reunion",
+      "title": "The Reunion",
+      "media_type": "image",
+      "media": "/assets/stills/the-reunion-07.jpg",
+      "thumb": "/assets/stills/the-reunion-08.jpg",
+      "tag": "Atmosphere / narrative",
+      "summary": "A short film about longing and memory, and the feeling of something almost remembered.",
+      "role_text": "Concept, image generation, edit",
+      "brief_text": "Hold an emotional thread from start to finish without explaining it.",
+      "outcome_text": "A finished short film.",
+      "approach_text": "It began with a voiceover. Still images were made to its rhythm, extended into a sequence, and joined with new scenes until the story arrived on its own.",
+      "gallery": [
+        {
+          "type": "youtube",
+          "src": "https://www.youtube.com/embed/lqwqS_55zro",
+          "thumb": "https://i.ytimg.com/vi/lqwqS_55zro/hqdefault.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/the-reunion-08.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/the-reunion-07.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/the-reunion-09.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/the-reunion-06.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/the-reunion-05.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/the-reunion-02.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/the-reunion-03.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/the-reunion-12.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/the-reunion-10.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/the-reunion-01.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/the-reunion-04.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/assets/stills/the-reunion-11.jpg"
+        }
+      ],
+      "year": "2026",
+      "group": "self",
+      "client": "None",
+      "type": "Self-initiated",
+      "tools": "Midjourney, Nano Banana, ComfyUI, DaVinci Resolve"
+    },
+    {
       "slug": "dividuum",
+      "title": "Dividuum",
       "media_type": "image",
       "media": "/assets/stills/dividuum-01.jpg",
       "thumb": "/assets/stills/dividuum-02.jpg",
       "tag": "Concept / digital world",
-      "summary": "A generative music video built with German composer Benjamin Richter, where the visual world evolved alongside the tools themselves.",
-      "overview_text": "Dividuum sits closest to worldbuilding: a project where mood, character, sequence, and visual identity emerged gradually through experimentation and revision.",
-      "hero_text": "Because the project began before the current wave of image-editing models matured, the work had to evolve in dialogue with the technology rather than simply through a fixed pre-planned pipeline.",
-      "role_text": "Visual concept development, sequence-building, image generation, and editorial refinement for a music-video collaboration.",
-      "brief_text": "Create a visual world for Benjamin Richter’s track that could adapt as the available tools improved, without losing coherence or authorship.",
-      "outcome_text": "A music video shaped through iterative rebuilding, where improved character consistency and image-editing capability directly influenced the final sequences.",
-      "approach_text": "The piece was built through a hybrid workflow combining MidJourney, NanoBanana, ComfyUI, and DaVinci Resolve. As better editing and consistency became possible, earlier sequences were revisited, rebuilt, and folded back into the final structure.",
-      "portfolio_text": "In this project, the visual language is built through sequence logic as much as single frames. Character, mood, and continuity are developed across the piece so the world feels sustained rather than assembled from isolated images.",
-      "next_text": "The result is a music video shaped through repeated experimentation and rebuilding, where the evolving capabilities of the tools became part of the project’s final structure rather than an invisible background condition.",
-      "intent_text": "In this project, the aim was to build a fully felt digital world for a music-video collaboration, allowing concept, sequence, and atmosphere to evolve together.",
+      "summary": "A generative music video made with German composer Benjamin Richter.",
+      "role_text": "Visual concept, image generation, edit",
+      "brief_text": "Build a visual world for the track and hold its characters together across a full music video.",
+      "outcome_text": "A finished music video.",
+      "approach_text": "The tools improved while we were making it. As character consistency and image editing got better, earlier sequences were rebuilt and cut back in.",
       "gallery": [
         {
           "type": "youtube",
@@ -861,7 +1135,11 @@
           "src": "/assets/stills/dividuum-08.jpg"
         }
       ],
-      "year": "2025"
+      "year": "2025",
+      "group": "self",
+      "with": "Benjamin Richter, composer",
+      "type": "Collaboration",
+      "tools": "Midjourney, Nano Banana, ComfyUI, DaVinci Resolve"
     },
     {
       "title": "Bio",
@@ -870,16 +1148,8 @@
       "media": "/assets/stills/bio-01.jpg",
       "thumb": "/assets/stills/bio-01.jpg",
       "tag": "Profile / positioning",
-      "summary": "Jonathan Tait is a director and image-maker who learned his craft in moving image and post-production. He now makes campaign imagery and motion for brands, combining generative tools with compositing, retouching and edit, so every frame is still built, graded and finished by hand. Just as in a traditional workflow.",
+      "summary": "Jonathan Tait is a Generative AI Artist based in Düsseldorf. He makes product and fashion campaigns for brands, in stills and video. The product is real, and the scene, cast and light around it are built with AI. He learned his craft in moving image and post-production, so every frame is still composited, retouched, graded and finished by hand. Just as in a traditional workflow.",
       "overview_text": "The focus stays the same: careful attention to light, composition, mood, and material truth.",
-      "hero_text": "His work spans cinematic direction, AI-assisted campaign production, and synthetic worldbuilding, using tools such as ComfyUI, Unreal Engine, Blender, and generative image systems.",
-      "role_text": "To be refined from your exact contribution.",
-      "brief_text": "",
-      "outcome_text": "",
-      "approach_text": "Generative workflows now sit at the centre of the practice, using tools such as ComfyUI, Unreal Engine, Blender, and cloud-based models to create work that feels plausible, tactile, and grounded rather than overtly synthetic. The digital process is balanced by physical making that keeps the eye trained on how materials, light, and surface behave in the real world.",
-      "portfolio_text": "In this project, the visual language is quieter and more reflective, bringing the portfolio’s different chapters back into one authored practice shaped by perception, atmosphere, and material awareness.",
-      "next_text": "The result is a profile page that closes the loop between moving image, generative systems, and physical making, holding them together through a consistent attention to light, surface, and felt reality.",
-      "intent_text": "In this project, the aim was to frame the practice as one continuous enquiry into image-making, atmosphere, and perception rather than as a résumé-style list of tools or roles.",
       "gallery": []
     }
   ]

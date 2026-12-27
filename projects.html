@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Projects · Jonathan Tait</title>
-<meta name="description" content="Portfolio of Jonathan Tait: cinematic direction, AI-assisted campaign production, generative worldbuilding, and selected work.">
+<meta name="description" content="Generative AI Artist in Düsseldorf. AI product and fashion imagery and AI video for brands: real product, AI-built scenes, compositing and retouching by hand. ComfyUI, Higgsfield, FLORA.">
 <link rel='preconnect' href='https://fonts.googleapis.com' />
 <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin />
 <link href='https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap' rel='stylesheet' />
@@ -38,14 +38,15 @@
   .bar a:hover::after,.bar a[aria-current]::after{transform:scaleX(1);transform-origin:0 50%}
 
   /* ---- projects grid ---- */
-  .grid{padding:4vh var(--pad) 12vh;display:grid;gap:3.2vw 1.6vw;
+  .grouphead{margin:0;padding:4vh var(--pad) 0;font-weight:400;font-size:clamp(20px,1.9vw,38px);letter-spacing:-.015em}
+  .grid{padding:3vh var(--pad) 9vh;display:grid;gap:3.2vw 1.6vw;
     grid-template-columns:repeat(5,minmax(0,1fr))}
   .card figure{margin:0 0 1.1em;overflow:hidden;aspect-ratio:4/5;background:#d9d3c8}
   .card img{width:100%;height:100%;object-fit:cover;display:block;
     transform:scale(1.01);transition:transform 1s var(--out)}
   .card:hover img{transform:scale(1.07)}
   .card .yr{color:var(--mute);margin-bottom:.7em}
-  .card h2{margin:0;font-size:clamp(15px,1.15vw,26px);font-weight:400;
+  .card h3{margin:0;font-size:clamp(15px,1.15vw,26px);font-weight:400;
     text-transform:uppercase;letter-spacing:.01em;line-height:1.15}
   .card .cl{margin-top:.35em;color:var(--mute);font-size:clamp(12px,.85vw,19px);
     text-transform:uppercase}
@@ -66,6 +67,12 @@
   .cols p{margin:0 0 1.4em;font-size:clamp(13px,.95vw,18px);line-height:1.62}
   .cols li{list-style:none;font-size:clamp(13px,.95vw,18px);line-height:1.9}
   .cols ul{margin:0;padding:0}
+  .cols .side ul{margin-bottom:1.6em}
+  .offer{margin:0 0 4vh;padding:0;list-style:none;border-top:1px solid var(--line)}
+  .offer li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:1.5vw;
+    padding:.95em 0;border-bottom:1px solid var(--line);font-size:clamp(14px,1vw,20px);line-height:1.45}
+  .offer h2{margin:0;font-size:inherit;font-weight:500}
+  .offer p{margin:0;color:rgba(23,21,19,.72)}
   /* cross-link to the other half of the practice */
   .cross{display:flex;align-items:center;justify-content:space-between;gap:1em;
     padding:.9em 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -93,6 +100,7 @@
     .spread .shot{position:static;aspect-ratio:4/5}
     .spread.flip .shot{order:0}
     .cols{grid-template-columns:1fr;gap:3vh}
+    .offer li{grid-template-columns:1fr;gap:.25em}
     .foot{grid-template-columns:1fr;gap:3vh}
     .bar nav{gap:1.1em}
   }
@@ -107,14 +115,14 @@
   <a href="index.html">Jonathan Tait</a>
   <nav><a href="index.html">Reel</a><a href="projects.html" aria-current="page">Projects</a><a href="info.html">Info</a><a href="contact.html">Contact</a></nav>
 </header>
-<main class="grid"><a class="card" href="projects/jeep-apparel.html"><figure><img src="/assets/stills/jeep-apparel-12.jpg" alt="Jeep Apparel" loading="lazy"></figure><div class="yr lbl">2025/6</div><h2>Jeep Apparel</h2><div class="cl">Commercial / apparel</div></a><a class="card" href="projects/eatwithemma.html"><figure><img src="/assets/stills/eatwithemma-01.jpg" alt="EatWithEmma Director&#x27;s Showreel" loading="lazy"></figure><div class="yr lbl">2026</div><h2>EatWithEmma Director&#x27;s Showreel</h2><div class="cl">Food / tabletop</div></a><a class="card" href="projects/swing-path-pro.html"><figure><img src="/assets/stills/spp-hero.jpg" alt="Swing Path Pro" loading="lazy"></figure><div class="yr lbl">2025/6</div><h2>Swing Path Pro</h2><div class="cl">Sports tech / product</div></a><a class="card" href="projects/the-reunion.html"><figure><img src="/assets/stills/the-reunion-08.jpg" alt="The Reunion" loading="lazy"></figure><div class="yr lbl">2026</div><h2>The Reunion</h2><div class="cl">Atmosphere / narrative</div></a><a class="card" href="projects/invisi-merino.html"><figure><img src="/assets/stills/invisi-merino-hero.jpg" alt="Invisi Merino" loading="lazy"></figure><div class="yr lbl">2026</div><h2>Invisi Merino</h2><div class="cl">Lifestyle / performance</div></a><a class="card" href="projects/ibh-mens-fashion.html"><figure><img src="/assets/stills/ibh-mens-fashion-04.jpg" alt="I/B/H Mens Fashion" loading="lazy"></figure><div class="yr lbl">2026</div><h2>I/B/H Mens Fashion</h2><div class="cl">Editorial / menswear</div></a><a class="card" href="projects/ibh-canned-refreshment.html"><figure><img src="/assets/stills/ibh-canned-refreshment-01.jpg" alt="I/B/H Canned Refreshment" loading="lazy"></figure><div class="yr lbl">2026</div><h2>I/B/H Canned Refreshment</h2><div class="cl">Beverage / launch</div></a><a class="card" href="projects/ibh-frozen-yoghurt.html"><figure><img src="/assets/stills/ibh-frozen-yoghurt-11.jpg" alt="I/B/H Frozen Yoghurt" loading="lazy"></figure><div class="yr lbl">2026</div><h2>I/B/H Frozen Yoghurt</h2><div class="cl">Food / playful brand</div></a><a class="card" href="projects/carrol-boyes.html"><figure><img src="/assets/stills/carrol-boyes-02.jpg" alt="Carrol Boyes" loading="lazy"></figure><div class="yr lbl">2025</div><h2>Carrol Boyes</h2><div class="cl">Object / premium product</div></a><a class="card" href="projects/dividuum.html"><figure><img src="/assets/stills/dividuum-02.jpg" alt="Dividuum" loading="lazy"></figure><div class="yr lbl">2025</div><h2>Dividuum</h2><div class="cl">Concept / digital world</div></a></main>
+<main><h2 class="grouphead">Client</h2><section class="grid"><a class="card" href="projects/jeep-apparel.html"><figure><img src="/assets/stills/jeep-apparel-12.jpg" alt="Jeep Apparel" loading="lazy"></figure><div class="yr lbl">2025/6</div><h3>Jeep Apparel</h3><div class="cl">Commercial / apparel</div></a><a class="card" href="projects/eatwithemma.html"><figure><img src="/assets/stills/eatwithemma-01.jpg" alt="EatWithEmma Director&#x27;s Showreel" loading="lazy"></figure><div class="yr lbl">2026</div><h3>EatWithEmma Director&#x27;s Showreel</h3><div class="cl">Food / tabletop</div></a><a class="card" href="projects/invisi-merino.html"><figure><img src="/assets/stills/invisi-merino-hero.jpg" alt="Invisi Merino" loading="lazy"></figure><div class="yr lbl">2026</div><h3>Invisi Merino</h3><div class="cl">Lifestyle / performance</div></a><a class="card" href="projects/carrol-boyes.html"><figure><img src="/assets/stills/carrol-boyes-02.jpg" alt="Carrol Boyes" loading="lazy"></figure><div class="yr lbl">2025</div><h3>Carrol Boyes</h3><div class="cl">Object / premium product</div></a><a class="card" href="projects/swing-path-pro.html"><figure><img src="/assets/stills/spp-hero.jpg" alt="Swing Path Pro" loading="lazy"></figure><div class="yr lbl">2025/6</div><h3>Swing Path Pro</h3><div class="cl">Sports tech / product</div></a></section><h2 class="grouphead">Self-initiated and collaborations</h2><section class="grid"><a class="card" href="projects/frwy.html"><figure><img src="/assets/stills/frwy-02.jpg" alt="FRWY" loading="lazy"></figure><div class="yr lbl">2026</div><h3>FRWY</h3><div class="cl">Golf apparel / concept brand</div></a><a class="card" href="projects/takomo.html"><figure><img src="/assets/stills/takomo-11.jpg" alt="Faranin the Forger" loading="lazy"></figure><div class="yr lbl">2026</div><h3>Faranin the Forger</h3><div class="cl">Takomo / golf spec film</div></a><a class="card" href="projects/ibh-mens-fashion.html"><figure><img src="/assets/stills/ibh-mens-fashion-04.jpg" alt="I/B/H Mens Fashion" loading="lazy"></figure><div class="yr lbl">2026</div><h3>I/B/H Mens Fashion</h3><div class="cl">Editorial / menswear</div></a><a class="card" href="projects/ibh-canned-refreshment.html"><figure><img src="/assets/stills/ibh-canned-refreshment-01.jpg" alt="I/B/H Canned Refreshment" loading="lazy"></figure><div class="yr lbl">2026</div><h3>I/B/H Canned Refreshment</h3><div class="cl">Beverage / launch</div></a><a class="card" href="projects/ibh-frozen-yoghurt.html"><figure><img src="/assets/stills/ibh-frozen-yoghurt-11.jpg" alt="I/B/H Frozen Yoghurt" loading="lazy"></figure><div class="yr lbl">2026</div><h3>I/B/H Frozen Yoghurt</h3><div class="cl">Food / playful brand</div></a><a class="card" href="projects/mikey.html"><figure><img src="/assets/stills/mikey-06.jpg" alt="Mikey" loading="lazy"></figure><div class="yr lbl">2026</div><h3>Mikey</h3><div class="cl">Short film / character</div></a><a class="card" href="projects/the-reunion.html"><figure><img src="/assets/stills/the-reunion-08.jpg" alt="The Reunion" loading="lazy"></figure><div class="yr lbl">2026</div><h3>The Reunion</h3><div class="cl">Atmosphere / narrative</div></a><a class="card" href="projects/dividuum.html"><figure><img src="/assets/stills/dividuum-02.jpg" alt="Dividuum" loading="lazy"></figure><div class="yr lbl">2025</div><h3>Dividuum</h3><div class="cl">Concept / digital world</div></a></section></main>
 
 <footer class="foot lbl">
   <div><h3>Elsewhere</h3>
     <a href="https://www.instagram.com/jonathantait_digital/" target="_blank" rel="noopener noreferrer">Instagram</a>
     <a href="https://www.linkedin.com/in/iamjonathantait/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
   <div><h3>Enquiries</h3><a href="mailto:tait@jonathantait.com">tait@jonathantait.com</a></div>
-  <div><h3>Based</h3><span>Cape Town / Düsseldorf</span>
+  <div><h3>Based</h3><span>Düsseldorf / Cape Town</span>
     <span>&#169; 2026 Jonathan Tait</span></div>
 </footer>
 </body>

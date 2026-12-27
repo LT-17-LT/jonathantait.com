@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Reunion · Jonathan Tait</title>
-<meta name="description" content="A short cinematic study of longing, memory, and the tension of something almost remembered.">
+<meta name="description" content="A short film about longing and memory, and the feeling of something almost remembered.">
 <link rel='preconnect' href='https://fonts.googleapis.com' />
 <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin />
 <link href='https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap' rel='stylesheet' />
@@ -53,7 +53,7 @@
   .pstack{position:absolute;top:var(--pad);left:50%;transform:translateX(-50%);
     text-align:center;display:grid;gap:.25em;white-space:nowrap}
   .pcred{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(var(--pad) + 1vh);
-    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5vw;max-width:1100px}
+    display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:1.8vw}
   .pcred .k{opacity:.66;margin-bottom:.5em}
   .pcred .v{font-size:clamp(13px,.95vw,17px);line-height:1.4}
 
@@ -66,6 +66,11 @@
   /* ---- lede ---- */
   .lede{padding:14vh var(--pad) 10vh;max-width:1240px;margin:0 auto}
   .lede p{margin:0;font-size:clamp(19px,1.65vw,30px);line-height:1.34;letter-spacing:-.01em}
+
+  .lede .btn{display:inline-block;margin-top:2em;padding:.95em 1.5em;border:1px solid var(--ink);
+    font-size:clamp(13px,.95vw,17px);transition:background .35s var(--out),color .35s var(--out)}
+  .lede .btn:hover,.lede .btn:focus-visible{background:var(--ink);color:var(--bg)}
+  .lede p.note{margin-top:1.6em;font-size:clamp(13px,.95vw,17px);line-height:1.5;letter-spacing:0;color:rgba(24,24,24,.7)}
 
   /* ---- alternating blocks ---- */
   .blk{padding:6vh var(--pad);display:grid;gap:2vw 3vw;align-items:center;
@@ -88,6 +93,9 @@
     width:auto;height:auto;max-width:100%;max-height:78svh}
   /* a pair shares the column, so each needs to sit shorter to stay in frame */
   .blk .m.pair video,.blk .m.pair img{max-height:66svh}
+  /* widescreen film frames read tiny side by side, so a pair stacks instead */
+  .blk.cine .m{grid-auto-flow:row;gap:1vw}
+  .blk.cine .m.pair img{max-height:calc(39svh - .5vw)}
   /* landscape clips: a video has no intrinsic size until its metadata loads,
      so give it one, capped so a short window still sees the whole frame */
   .blk.wide .m video{width:min(100%, calc(78svh * 16 / 9));height:auto;
@@ -179,7 +187,10 @@
 
   @media (max-width:860px){
     :root{--pad:5vw}
-    .pstack{display:none}
+    /* the title was hidden on phones, leaving the page unnamed */
+    .pstack{position:static;transform:none;display:block;text-align:left;white-space:normal;
+      padding:3.5vh var(--pad) 0;font-size:24px;text-transform:none;letter-spacing:-.01em}
+    .pstack span:not(:first-child){display:none}
     /* On a phone the hero stops being a cropped full-bleed frame and simply
        shows the picture. A landscape still cover-fitted into a portrait screen
        survives at about a quarter of its width, which destroys the composition;
@@ -192,7 +203,7 @@
     .pui{position:static;color:var(--ink);text-shadow:none}
     .ptop{position:absolute;top:var(--pad);left:var(--pad);right:var(--pad);
       color:#fff;text-shadow:0 1px 20px rgba(0,0,0,.55);z-index:3}
-    .pcred{position:static;padding:3.5vh var(--pad) 0;grid-template-columns:1fr;gap:1.1em}
+    .pcred{position:static;padding:3.5vh var(--pad) 0;grid-auto-flow:row;gap:1.1em}
     /* No grid on a phone. Grid placement is what allowed the copy and the
        media to share a cell; plain block flow cannot overlap, and the media
        sits above its text in DOM order. */
@@ -222,8 +233,8 @@
     <div class="ptop lbl">
       <a href="../index.html">&#8592; Index</a>
       <span class="r">
-        <a href="swing-path-pro.html">Prev</a>
-        <a href="invisi-merino.html">Next</a>
+        <a href="mikey.html">Prev</a>
+        <a href="dividuum.html">Next</a>
       </span>
     </div>
     <div class="pstack lbl">
@@ -232,26 +243,24 @@
       <span>2026</span>
     </div>
     <div class="pcred">
-      <div><div class="k lbl">Role</div><div class="v">Concept development, visual worldbuilding, image generation, and sequence construction for an experimental short.</div></div>
-      <div><div class="k lbl">Focus</div><div class="v">Atmosphere / narrative</div></div>
-      <div><div class="k lbl">Year</div><div class="v">2026</div></div>
+      <div><div class="k lbl">Type</div><div class="v">Self-initiated</div></div><div><div class="k lbl">Role</div><div class="v">Concept, image generation, edit</div></div><div><div class="k lbl">Tools</div><div class="v">Midjourney, Nano Banana, ComfyUI, DaVinci Resolve</div></div><div><div class="k lbl">Year</div><div class="v">2026</div></div>
     </div>
   </div>
 </header>
 
 <section class='film rv'><div class='k lbl'>Film</div><div class='filmwrap'><iframe src='https://www.youtube-nocookie.com/embed/lqwqS_55zro?rel=0' title='The Reunion' loading='lazy' allowfullscreen allow='accelerometer; encrypted-media; picture-in-picture; fullscreen'></iframe></div></section>
 
-<section class="lede"><p class="rv">The project began with a voiceover about longing, memory, and the feeling of searching for something just beyond reach. From there, the film was shaped as an emotional sequence first and a narrative explanation second.</p></section>
+<section class="lede"><p class="rv">A short film about longing and memory, and the feeling of something almost remembered.</p></section>
 
-<section class='blk'><div class='m pair rv'><img src='/assets/stills/the-reunion-08.jpg' alt='The Reunion' decoding='async' /><img src='/assets/stills/the-reunion-07.jpg' alt='The Reunion' decoding='async' /></div><div class='t rv'><div class='k lbl'>Brief</div><p>Create a quiet cinematic piece that could hold emotional tension without over-explaining itself, allowing atmosphere and pacing to carry the meaning.</p></div></section><section class='blk flip'><div class='m pair rv'><img src='/assets/stills/the-reunion-09.jpg' alt='The Reunion' decoding='async' /><img src='/assets/stills/the-reunion-06.jpg' alt='The Reunion' decoding='async' /></div><div class='t rv'><div class='k lbl'>Approach</div><p>The project began with a voiceover that established tone and emotional direction. From there, still images were developed in MidJourney and gradually extended into a sequence, with new scenes introduced to bridge transitions and let the narrative reveal itself over time.</p></div></section><section class='blk'><div class='m pair rv'><img src='/assets/stills/the-reunion-05.jpg' alt='The Reunion' decoding='async' /><img src='/assets/stills/the-reunion-02.jpg' alt='The Reunion' decoding='async' /></div><div class='t rv'><div class='k lbl'>Outcome</div><p>A restrained short film where the final emotional arc emerges through accumulation, ending in a reunion that feels more psychological than literal.</p></div></section><section class='blk flip'><div class='m pair rv'><img src='/assets/stills/the-reunion-03.jpg' alt='The Reunion' decoding='async' /><img src='/assets/stills/the-reunion-12.jpg' alt='The Reunion' decoding='async' /></div><div class='t rv'><div class='k lbl'>Intent</div><p>In this project, the aim was to build a cinematic piece where atmosphere, pacing, and restraint could carry the emotional weight before any explanation arrived.</p></div></section><section class='blk'><div class='m pair rv'><img src='/assets/stills/the-reunion-10.jpg' alt='The Reunion' decoding='async' /><img src='/assets/stills/the-reunion-01.jpg' alt='The Reunion' decoding='async' /></div><div class='t rv'><div class='k lbl'>Portfolio</div><p>In this project, the visual language leans into atmosphere, tonal restraint, and slow emotional pacing. The imagery is allowed to breathe, giving the piece a sense of authorship that sits apart from more overtly campaign-led work.</p></div></section>
+<section class='blk'><div class='m pair rv'><img src='/assets/stills/the-reunion-08.jpg' alt='The Reunion' decoding='async' /><img src='/assets/stills/the-reunion-07.jpg' alt='The Reunion' decoding='async' /></div><div class='t rv'><div class='k lbl'>Brief</div><p>Hold an emotional thread from start to finish without explaining it.</p></div></section><section class='blk flip'><div class='m pair rv'><img src='/assets/stills/the-reunion-09.jpg' alt='The Reunion' decoding='async' /><img src='/assets/stills/the-reunion-06.jpg' alt='The Reunion' decoding='async' /></div><div class='t rv'><div class='k lbl'>Approach</div><p>It began with a voiceover. Still images were made to its rhythm, extended into a sequence, and joined with new scenes until the story arrived on its own.</p></div></section><section class='blk'><div class='m pair rv'><img src='/assets/stills/the-reunion-05.jpg' alt='The Reunion' decoding='async' /><img src='/assets/stills/the-reunion-02.jpg' alt='The Reunion' decoding='async' /></div><div class='t rv'><div class='k lbl'>Outcome</div><p>A finished short film.</p></div></section>
 
 <section class="strip"><div class="stripsticky" tabindex="0" role="region" aria-label="The Reunion gallery"><div class="striprow"><figure><img src='/assets/stills/the-reunion-08.jpg' alt='The Reunion' loading='lazy' /></figure><figure><img src='/assets/stills/the-reunion-07.jpg' alt='The Reunion' loading='lazy' /></figure><figure><img src='/assets/stills/the-reunion-09.jpg' alt='The Reunion' loading='lazy' /></figure><figure><img src='/assets/stills/the-reunion-06.jpg' alt='The Reunion' loading='lazy' /></figure><figure><img src='/assets/stills/the-reunion-05.jpg' alt='The Reunion' loading='lazy' /></figure><figure><img src='/assets/stills/the-reunion-02.jpg' alt='The Reunion' loading='lazy' /></figure><figure><img src='/assets/stills/the-reunion-03.jpg' alt='The Reunion' loading='lazy' /></figure><figure><img src='/assets/stills/the-reunion-12.jpg' alt='The Reunion' loading='lazy' /></figure><figure><img src='/assets/stills/the-reunion-10.jpg' alt='The Reunion' loading='lazy' /></figure><figure><img src='/assets/stills/the-reunion-01.jpg' alt='The Reunion' loading='lazy' /></figure><figure><img src='/assets/stills/the-reunion-04.jpg' alt='The Reunion' loading='lazy' /></figure><figure><img src='/assets/stills/the-reunion-11.jpg' alt='The Reunion' loading='lazy' /></figure></div></div></section>
 
-<a class="nextp" href="invisi-merino.html">
-  <img src="/assets/stills/invisi-merino-hero.jpg" alt="Invisi Merino" loading="lazy">
+<a class="nextp" href="dividuum.html">
+  <img src="/assets/stills/dividuum-02.jpg" alt="Dividuum" loading="lazy">
   <span class="cap">
     <span class="lbl">Next project</span>
-    <strong>Invisi Merino</strong>
+    <strong>Dividuum</strong>
   </span>
 </a>
 

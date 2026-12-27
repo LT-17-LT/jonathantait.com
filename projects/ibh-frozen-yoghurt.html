@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>I/B/H Frozen Yoghurt · Jonathan Tait</title>
-<meta name="description" content="A lighter, more playful INSERT BRAND HERE concept built around warmth, appetite, and consumer-friendly tone.">
+<meta name="description" content="The bright one. A frozen yoghurt campaign from the INSERT BRAND HERE series.">
 <link rel='preconnect' href='https://fonts.googleapis.com' />
 <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin />
 <link href='https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap' rel='stylesheet' />
@@ -53,7 +53,7 @@
   .pstack{position:absolute;top:var(--pad);left:50%;transform:translateX(-50%);
     text-align:center;display:grid;gap:.25em;white-space:nowrap}
   .pcred{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(var(--pad) + 1vh);
-    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5vw;max-width:1100px}
+    display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:1.8vw}
   .pcred .k{opacity:.66;margin-bottom:.5em}
   .pcred .v{font-size:clamp(13px,.95vw,17px);line-height:1.4}
 
@@ -66,6 +66,11 @@
   /* ---- lede ---- */
   .lede{padding:14vh var(--pad) 10vh;max-width:1240px;margin:0 auto}
   .lede p{margin:0;font-size:clamp(19px,1.65vw,30px);line-height:1.34;letter-spacing:-.01em}
+
+  .lede .btn{display:inline-block;margin-top:2em;padding:.95em 1.5em;border:1px solid var(--ink);
+    font-size:clamp(13px,.95vw,17px);transition:background .35s var(--out),color .35s var(--out)}
+  .lede .btn:hover,.lede .btn:focus-visible{background:var(--ink);color:var(--bg)}
+  .lede p.note{margin-top:1.6em;font-size:clamp(13px,.95vw,17px);line-height:1.5;letter-spacing:0;color:rgba(24,24,24,.7)}
 
   /* ---- alternating blocks ---- */
   .blk{padding:6vh var(--pad);display:grid;gap:2vw 3vw;align-items:center;
@@ -88,6 +93,9 @@
     width:auto;height:auto;max-width:100%;max-height:78svh}
   /* a pair shares the column, so each needs to sit shorter to stay in frame */
   .blk .m.pair video,.blk .m.pair img{max-height:66svh}
+  /* widescreen film frames read tiny side by side, so a pair stacks instead */
+  .blk.cine .m{grid-auto-flow:row;gap:1vw}
+  .blk.cine .m.pair img{max-height:calc(39svh - .5vw)}
   /* landscape clips: a video has no intrinsic size until its metadata loads,
      so give it one, capped so a short window still sees the whole frame */
   .blk.wide .m video{width:min(100%, calc(78svh * 16 / 9));height:auto;
@@ -179,7 +187,10 @@
 
   @media (max-width:860px){
     :root{--pad:5vw}
-    .pstack{display:none}
+    /* the title was hidden on phones, leaving the page unnamed */
+    .pstack{position:static;transform:none;display:block;text-align:left;white-space:normal;
+      padding:3.5vh var(--pad) 0;font-size:24px;text-transform:none;letter-spacing:-.01em}
+    .pstack span:not(:first-child){display:none}
     /* On a phone the hero stops being a cropped full-bleed frame and simply
        shows the picture. A landscape still cover-fitted into a portrait screen
        survives at about a quarter of its width, which destroys the composition;
@@ -192,7 +203,7 @@
     .pui{position:static;color:var(--ink);text-shadow:none}
     .ptop{position:absolute;top:var(--pad);left:var(--pad);right:var(--pad);
       color:#fff;text-shadow:0 1px 20px rgba(0,0,0,.55);z-index:3}
-    .pcred{position:static;padding:3.5vh var(--pad) 0;grid-template-columns:1fr;gap:1.1em}
+    .pcred{position:static;padding:3.5vh var(--pad) 0;grid-auto-flow:row;gap:1.1em}
     /* No grid on a phone. Grid placement is what allowed the copy and the
        media to share a cell; plain block flow cannot overlap, and the media
        sits above its text in DOM order. */
@@ -223,7 +234,7 @@
       <a href="../index.html">&#8592; Index</a>
       <span class="r">
         <a href="ibh-canned-refreshment.html">Prev</a>
-        <a href="carrol-boyes.html">Next</a>
+        <a href="mikey.html">Next</a>
       </span>
     </div>
     <div class="pstack lbl">
@@ -232,26 +243,24 @@
       <span>2026</span>
     </div>
     <div class="pcred">
-      <div><div class="k lbl">Role</div><div class="v">Concept creation, brand-world visual direction, environment development, and campaign image exploration within a self-initiated series.</div></div>
-      <div><div class="k lbl">Focus</div><div class="v">Food / playful brand</div></div>
-      <div><div class="k lbl">Year</div><div class="v">2026</div></div>
+      <div><div class="k lbl">Client</div><div class="v">None, spec campaign</div></div><div><div class="k lbl">Type</div><div class="v">Self-initiated</div></div><div><div class="k lbl">Role</div><div class="v">Concept, environments, stills and motion</div></div><div><div class="k lbl">Tools</div><div class="v">Higgsfield, Qwen, Affinity</div></div><div><div class="k lbl">Year</div><div class="v">2026</div></div>
     </div>
   </div>
 </header>
 
 
 
-<section class="lede"><p class="rv">Frozen Yoghurt pushes the INSERT BRAND HERE sandbox toward softness and approachability, giving the portfolio a food-led chapter that still feels visually composed.</p></section>
+<section class="lede"><p class="rv">The bright one. A frozen yoghurt campaign from the INSERT BRAND HERE series.</p></section>
 
-<section class='blk'><div class='m pair rv'><img src='/assets/stills/ibh-frozen-yoghurt-11.jpg' alt='I/B/H Frozen Yoghurt' decoding='async' /><img src='/assets/stills/ibh-frozen-yoghurt-03.jpg' alt='I/B/H Frozen Yoghurt' decoding='async' /></div><div class='t rv'><div class='k lbl'>Brief</div><p>Develop a playful food-commercial concept that feels polished, appetite-led, and emotionally open rather than overly stylised.</p></div></section><section class='blk flip'><div class='m pair rv'><img src='/assets/stills/ibh-frozen-yoghurt-06.jpg' alt='I/B/H Frozen Yoghurt' decoding='async' /><img src='/assets/stills/ibh-frozen-yoghurt-09.jpg' alt='I/B/H Frozen Yoghurt' decoding='async' /></div><div class='t rv'><div class='k lbl'>Approach</div><p>The same underlying INSERT BRAND HERE framework is used here: concept, iteration, worldbuilding, product integration, and finishing, but the execution leans toward brightness, softness, and a more playful persuasive rhythm.</p></div></section><section class='blk'><div class='m pair rv'><img src='/assets/stills/ibh-frozen-yoghurt-05.jpg' alt='I/B/H Frozen Yoghurt' decoding='async' /><img src='/assets/stills/ibh-frozen-yoghurt-07.jpg' alt='I/B/H Frozen Yoghurt' decoding='async' /></div><div class='t rv'><div class='k lbl'>Outcome</div><p>A warmer, more inviting commercial study that broadens the portfolio’s tone without sacrificing compositional control.</p></div></section><section class='blk flip'><div class='m pair rv'><img src='/assets/stills/ibh-frozen-yoghurt-13.jpg' alt='I/B/H Frozen Yoghurt' decoding='async' /><img src='/assets/stills/ibh-frozen-yoghurt-10.jpg' alt='I/B/H Frozen Yoghurt' decoding='async' /></div><div class='t rv'><div class='k lbl'>Intent</div><p>In this project, the aim was to build a warmer, more playful food-commercial world without losing the compositional control of the wider portfolio.</p></div></section><section class='blk'><div class='m pair rv'><img src='/assets/stills/ibh-frozen-yoghurt-02.jpg' alt='I/B/H Frozen Yoghurt' decoding='async' /><img src='/assets/stills/ibh-frozen-yoghurt-01.jpg' alt='I/B/H Frozen Yoghurt' decoding='async' /></div><div class='t rv'><div class='k lbl'>Portfolio</div><p>In this project, the visual language is built around brightness, softness, and a more inviting persuasive rhythm. The polish comes through charm, clarity, and appetite-led imagery rather than severity.</p></div></section>
+<section class='blk'><div class='m pair rv'><img src='/assets/stills/ibh-frozen-yoghurt-11.jpg' alt='I/B/H Frozen Yoghurt' decoding='async' /><img src='/assets/stills/ibh-frozen-yoghurt-03.jpg' alt='I/B/H Frozen Yoghurt' decoding='async' /></div><div class='t rv'><div class='k lbl'>Brief</div><p>Make a food campaign that feels playful and still looks good enough to eat.</p></div></section><section class='blk flip'><div class='m pair rv'><img src='/assets/stills/ibh-frozen-yoghurt-06.jpg' alt='I/B/H Frozen Yoghurt' decoding='async' /><img src='/assets/stills/ibh-frozen-yoghurt-09.jpg' alt='I/B/H Frozen Yoghurt' decoding='async' /></div><div class='t rv'><div class='k lbl'>Approach</div><p>Soft light, clean colour and texture you can almost taste. The product stays the focus while the world around it has some fun.</p></div></section><section class='blk'><div class='m pair rv'><img src='/assets/stills/ibh-frozen-yoghurt-05.jpg' alt='I/B/H Frozen Yoghurt' decoding='async' /><img src='/assets/stills/ibh-frozen-yoghurt-07.jpg' alt='I/B/H Frozen Yoghurt' decoding='async' /></div><div class='t rv'><div class='k lbl'>Outcome</div><p>Campaign stills and short video clips.</p></div></section>
 
 <section class="strip"><div class="stripsticky" tabindex="0" role="region" aria-label="I/B/H Frozen Yoghurt gallery"><div class="striprow"><figure class='clip'><video src='/assets/video/ibh-frozen-yoghurt-14.mp4' poster='../generated-gallery-thumbs/ibh-frozen-yoghurt-00-3db4d668a5ce.jpg' playsinline preload='none'></video><button class='play' type='button' aria-label='Play clip from I/B/H Frozen Yoghurt'><span></span></button></figure><figure><img src='/assets/stills/ibh-frozen-yoghurt-11.jpg' alt='I/B/H Frozen Yoghurt' loading='lazy' /></figure><figure><img src='/assets/stills/ibh-frozen-yoghurt-03.jpg' alt='I/B/H Frozen Yoghurt' loading='lazy' /></figure><figure><img src='/assets/stills/ibh-frozen-yoghurt-06.jpg' alt='I/B/H Frozen Yoghurt' loading='lazy' /></figure><figure><img src='/assets/stills/ibh-frozen-yoghurt-09.jpg' alt='I/B/H Frozen Yoghurt' loading='lazy' /></figure><figure><img src='/assets/stills/ibh-frozen-yoghurt-05.jpg' alt='I/B/H Frozen Yoghurt' loading='lazy' /></figure><figure><img src='/assets/stills/ibh-frozen-yoghurt-07.jpg' alt='I/B/H Frozen Yoghurt' loading='lazy' /></figure><figure><img src='/assets/stills/ibh-frozen-yoghurt-13.jpg' alt='I/B/H Frozen Yoghurt' loading='lazy' /></figure><figure><img src='/assets/stills/ibh-frozen-yoghurt-10.jpg' alt='I/B/H Frozen Yoghurt' loading='lazy' /></figure><figure><img src='/assets/stills/ibh-frozen-yoghurt-02.jpg' alt='I/B/H Frozen Yoghurt' loading='lazy' /></figure><figure><img src='/assets/stills/ibh-frozen-yoghurt-01.jpg' alt='I/B/H Frozen Yoghurt' loading='lazy' /></figure><figure><img src='/assets/stills/ibh-frozen-yoghurt-04.jpg' alt='I/B/H Frozen Yoghurt' loading='lazy' /></figure><figure><img src='/assets/stills/ibh-frozen-yoghurt-12.jpg' alt='I/B/H Frozen Yoghurt' loading='lazy' /></figure><figure><img src='/assets/stills/ibh-frozen-yoghurt-08.jpg' alt='I/B/H Frozen Yoghurt' loading='lazy' /></figure></div></div></section>
 
-<a class="nextp" href="carrol-boyes.html">
-  <img src="/assets/stills/carrol-boyes-02.jpg" alt="Carrol Boyes" loading="lazy">
+<a class="nextp" href="mikey.html">
+  <img src="/assets/stills/mikey-06.jpg" alt="Mikey" loading="lazy">
   <span class="cap">
     <span class="lbl">Next project</span>
-    <strong>Carrol Boyes</strong>
+    <strong>Mikey</strong>
   </span>
 </a>
 

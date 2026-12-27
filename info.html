@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Info · Jonathan Tait</title>
-<meta name="description" content="Portfolio of Jonathan Tait: cinematic direction, AI-assisted campaign production, generative worldbuilding, and selected work.">
+<meta name="description" content="Generative AI Artist in Düsseldorf. AI product and fashion imagery and AI video for brands: real product, AI-built scenes, compositing and retouching by hand. ComfyUI, Higgsfield, FLORA.">
 <link rel='preconnect' href='https://fonts.googleapis.com' />
 <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin />
 <link href='https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap' rel='stylesheet' />
@@ -38,14 +38,15 @@
   .bar a:hover::after,.bar a[aria-current]::after{transform:scaleX(1);transform-origin:0 50%}
 
   /* ---- projects grid ---- */
-  .grid{padding:4vh var(--pad) 12vh;display:grid;gap:3.2vw 1.6vw;
+  .grouphead{margin:0;padding:4vh var(--pad) 0;font-weight:400;font-size:clamp(20px,1.9vw,38px);letter-spacing:-.015em}
+  .grid{padding:3vh var(--pad) 9vh;display:grid;gap:3.2vw 1.6vw;
     grid-template-columns:repeat(5,minmax(0,1fr))}
   .card figure{margin:0 0 1.1em;overflow:hidden;aspect-ratio:4/5;background:#d9d3c8}
   .card img{width:100%;height:100%;object-fit:cover;display:block;
     transform:scale(1.01);transition:transform 1s var(--out)}
   .card:hover img{transform:scale(1.07)}
   .card .yr{color:var(--mute);margin-bottom:.7em}
-  .card h2{margin:0;font-size:clamp(15px,1.15vw,26px);font-weight:400;
+  .card h3{margin:0;font-size:clamp(15px,1.15vw,26px);font-weight:400;
     text-transform:uppercase;letter-spacing:.01em;line-height:1.15}
   .card .cl{margin-top:.35em;color:var(--mute);font-size:clamp(12px,.85vw,19px);
     text-transform:uppercase}
@@ -66,6 +67,12 @@
   .cols p{margin:0 0 1.4em;font-size:clamp(13px,.95vw,18px);line-height:1.62}
   .cols li{list-style:none;font-size:clamp(13px,.95vw,18px);line-height:1.9}
   .cols ul{margin:0;padding:0}
+  .cols .side ul{margin-bottom:1.6em}
+  .offer{margin:0 0 4vh;padding:0;list-style:none;border-top:1px solid var(--line)}
+  .offer li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:1.5vw;
+    padding:.95em 0;border-bottom:1px solid var(--line);font-size:clamp(14px,1vw,20px);line-height:1.45}
+  .offer h2{margin:0;font-size:inherit;font-weight:500}
+  .offer p{margin:0;color:rgba(23,21,19,.72)}
   /* cross-link to the other half of the practice */
   .cross{display:flex;align-items:center;justify-content:space-between;gap:1em;
     padding:.9em 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -93,6 +100,7 @@
     .spread .shot{position:static;aspect-ratio:4/5}
     .spread.flip .shot{order:0}
     .cols{grid-template-columns:1fr;gap:3vh}
+    .offer li{grid-template-columns:1fr;gap:.25em}
     .foot{grid-template-columns:1fr;gap:3vh}
     .bar nav{gap:1.1em}
   }
@@ -110,17 +118,26 @@
 
 <main class="spread">
   <div>
-    <h1 class="say">Generative AI Creative Technologist</h1>
-    <p class="lede">Cinematic direction, AI-assisted campaign production, and generative worldbuilding. Images built to feel grounded, atmospheric, and believable.</p>
+    <h1 class="say">Generative AI Artist</h1>
+    <p class="lede">I make product and fashion campaigns for brands, in stills and video. Your product stays real. I build the scene, cast and light around it with AI, then finish every frame by hand.</p>
+    <ul class="offer"><li><h2>AI product imagery</h2><p>Your product, photographed once, then placed in new scenes that match your brand.</p></li><li><h2>AI fashion imagery</h2><p>Digital models and locations, built around your real garments.</p></li><li><h2>AI video</h2><p>Short campaign films and product clips, from first idea to final grade.</p></li><li><h2>Compositing and retouching</h2><p>Material, fit and branding corrected by hand until they match the real product.</p></li></ul>
     <div class="cols">
       <div>
-        <h3>Practice</h3>
-        <p>Jonathan Tait is a director and image-maker who learned his craft in moving image and post-production. He now makes campaign imagery and motion for brands, combining generative tools with compositing, retouching and edit, so every frame is still built, graded and finished by hand. Just as in a traditional workflow.</p>
+        <h3>Bio</h3>
+        <p>Jonathan Tait is a Generative AI Artist based in Düsseldorf. He makes product and fashion campaigns for brands, in stills and video. The product is real, and the scene, cast and light around it are built with AI. He learned his craft in moving image and post-production, so every frame is still composited, retouched, graded and finished by hand. Just as in a traditional workflow.</p>
         <p>The focus stays the same: careful attention to light, composition, mood, and material truth.</p>
+        <h3>Background</h3>
+        <p>15 years in commercial production and post-production, 14 of them as a DOP. Freelance generative AI work since 2025. More than 8,000 art pieces digitised.</p>
+        <h3>Tools</h3>
+        <p>ComfyUI (local and API), Higgsfield, FLORA, Blender, Unreal Engine 5, Photoshop, Affinity, DaVinci Resolve, Premiere Pro</p>
       </div>
-      <div>
+      <div class="side">
+        <h3>Available for</h3>
+        <ul><li>Permanent roles and freelance projects</li></ul>
+        <h3>Languages</h3>
+        <ul><li>English (native)</li><li>German (B1, telc certified)</li></ul>
         <h3>Based</h3>
-        <ul><li>Cape Town / Düsseldorf</li></ul>
+        <ul><li>Düsseldorf / Cape Town</li></ul>
       </div>
     </div>
   </div>
@@ -133,7 +150,7 @@
     <a href="https://www.instagram.com/jonathantait_digital/" target="_blank" rel="noopener noreferrer">Instagram</a>
     <a href="https://www.linkedin.com/in/iamjonathantait/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
   <div><h3>Enquiries</h3><a href="mailto:tait@jonathantait.com">tait@jonathantait.com</a></div>
-  <div><h3>Based</h3><span>Cape Town / Düsseldorf</span>
+  <div><h3>Based</h3><span>Düsseldorf / Cape Town</span>
     <span>&#169; 2026 Jonathan Tait</span></div>
 </footer>
 </body>
