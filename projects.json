@@ -8,7 +8,7 @@
     "hero_headline": "Generative AI Artist",
     "hero_lede": "I make product and fashion campaigns for brands, in stills and video. Your product stays real. I build the scene, cast and light around it with AI, then finish every frame by hand.",
     "name": "Jonathan Tait",
-    "hero_keywords": "ComfyUI / Available for permanent roles and freelance / Düsseldorf",
+    "hero_keywords": "Available for permanent roles and freelance / Düsseldorf",
     "services": [
       [
         "AI product imagery",
@@ -28,10 +28,11 @@
       ]
     ],
     "tools": "ComfyUI (local and API), Higgsfield, FLORA, Blender, Unreal Engine 5, Photoshop, Affinity, DaVinci Resolve, Premiere Pro",
-    "background": "15 years in commercial production and post-production, 14 of them as a DOP. Freelance generative AI work since 2025. More than 8,000 art pieces digitised.",
+    "background": "15 years in commercial production and post-production, 12 of them as a DOP. Freelance generative AI work since 2025. More than 8,000 art pieces digitised.",
     "languages": "English (native), German (B1, telc certified)",
     "available": "Permanent roles and freelance projects",
-    "reel_end_still": "/assets/stills/mikey-12.jpg"
+    "reel_end_still": "/assets/stills/mikey-12.jpg",
+    "hero_offer": "AI product and fashion imagery / AI video / Compositing and retouching"
   },
   "projects": [
     {
@@ -357,7 +358,8 @@
       "group": "client",
       "reel": true,
       "client": "Invisi Merino",
-      "type": "Commissioned"
+      "type": "Commissioned",
+      "tools": "Nano Banana, Kling, Seedance"
     },
     {
       "slug": "carrol-boyes",
@@ -842,7 +844,8 @@
       "year": "2026",
       "group": "self",
       "client": "None, spec campaign",
-      "type": "Self-initiated"
+      "type": "Self-initiated",
+      "tools": "Nano Banana, Kling"
     },
     {
       "slug": "ibh-frozen-yoghurt",

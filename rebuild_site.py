@@ -1013,6 +1013,7 @@ digital_html = """<!DOCTYPE html>
 <title>__TITLE__</title>
 <meta name="description" content="__DESC__">
 __HEAD__
+<link href='https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap' rel='stylesheet' />
 <style>
   *,*::before,*::after{box-sizing:border-box}
   :root{
@@ -1073,19 +1074,45 @@ __HEAD__
   .ui a,.ui button{pointer-events:auto}
 
   .mark{position:absolute; top:var(--pad); left:var(--pad); font-weight:500; letter-spacing:.08em}
-  /* Who and what, readable at a glance. Every size follows the SMALLER of
-     viewport width and height, and widths are in em, so the block keeps its
-     line breaks at any screen size and always ends above the bar at 58%. */
-  .intro{position:absolute; left:var(--pad); top:calc(var(--pad) + 6.5vh);
-    font-size:clamp(13px,min(1.25vw,2.3vh),34px); text-transform:none; letter-spacing:0;
-    max-width:22.5em}  /* 22.5em at 1.25vw = 28vw: inside the first panel of a triptych */
-  .intro::before{content:''; position:absolute; z-index:-1; inset:-22vh -14vw -9vh -6vw;
-    background:radial-gradient(closest-side,rgba(0,0,0,.5),rgba(0,0,0,0))}
-  .intro h1{margin:0; font-weight:400; font-size:2.6em; line-height:1.02; letter-spacing:-.025em; white-space:nowrap}
-  .intro p{margin:1em 0 0; line-height:1.45}
-  .intro .kw{margin-top:1.7em; font-size:max(10px,.62em); line-height:1.7; text-wrap:balance;
-    text-transform:uppercase; letter-spacing:.05em}
-  .intro .kw + .kw{margin-top:.6em; opacity:.85}
+  /* ---- opening title ----
+     The page loads behind frosted glass with the title card on top. One small
+     scroll dissolves both; scrolling up from the first project brings them back.
+     Every size follows the smaller of viewport width and height, so the card
+     keeps its shape and always fits. */
+  .cover{position:fixed; inset:0; z-index:5; display:grid; place-content:center; justify-items:center;
+    padding:0 var(--pad); text-align:center; text-transform:uppercase; cursor:pointer;
+    font-family:Montserrat,var(--sans); font-weight:700; color:#f3ece2;
+    font-size:min(1vw,1.9vh)}
+  /* The blur radius itself is animated. Fading .cover instead would make the
+     frosting vanish on the first frame: a parent with opacity below 1 cuts
+     backdrop-filter off from the page behind it. */
+  .frost{position:absolute; inset:0; z-index:-1;
+    -webkit-backdrop-filter:blur(clamp(14px,1.35vw,40px)) saturate(1.25);
+    backdrop-filter:blur(clamp(14px,1.35vw,40px)) saturate(1.25)}
+  /* deeper behind the words, lighter at the edges, so it reads as glass */
+  .frost::before{content:''; position:absolute; inset:0;
+    background:radial-gradient(ellipse 62% 62% at 50% 50%,rgba(16,13,17,.58),rgba(16,13,17,.5) 45%,rgba(16,13,17,.14))}
+  /* the trailing letter-space is balanced so every line is optically centred */
+  .cover p,.cover h1{margin:0; text-wrap:balance}
+  .cover .t{font-size:4.5em; line-height:1.22; letter-spacing:.13em; padding-left:.13em; font-weight:700}
+  .cover .c{color:#dcbcb7; letter-spacing:.2em; padding-left:.2em; line-height:1.75}
+  .cover .c1{margin-top:2.6em; font-size:max(11px,1.12em); max-width:46em}
+  .cover .c2,.cover .c3{font-size:max(10px,.82em); letter-spacing:.14em; padding-left:.14em}
+  .cover .c2{margin-top:2.6em}
+  .cover .c3{margin-top:.4em}
+
+  .cover{transition:visibility 2s}
+  .cover>p,.cover>h1{transition:opacity 1.3s ease-in-out,filter 1.3s ease-in-out}
+  .frost{transition:backdrop-filter 2s ease-in-out,-webkit-backdrop-filter 2s ease-in-out}
+  .frost::before{transition:opacity 2s ease-in-out}
+  .mark,.count,.bar,.ticks{transition:opacity .9s ease-in-out,visibility .9s}
+  body:not(.covered) :is(.mark,.count,.bar,.ticks){transition-delay:1.1s}
+  body:not(.covered) .cover{visibility:hidden; pointer-events:none}
+  body:not(.covered) :is(.cover>p,.cover>h1){opacity:0; filter:blur(14px)}
+  body:not(.covered) .frost{-webkit-backdrop-filter:blur(0) saturate(1); backdrop-filter:blur(0) saturate(1)}
+  body:not(.covered) .frost::before{opacity:0}
+  .covered .mark,.covered .count,.covered .bar,.covered .ticks{opacity:0; visibility:hidden}
+  .ui{z-index:6}
   .count{position:absolute; top:var(--pad); right:var(--pad); font-variant-numeric:tabular-nums}
 
   /* the editorial bar, the whole row is the link to the project */
@@ -1117,9 +1144,11 @@ __HEAD__
 
   @media (max-width:760px){
     :root{--pad:5vw; --sm:12px; --lg:17px}
-    .intro{top:calc(var(--pad) + 52px); right:var(--pad); max-width:none; font-size:clamp(13px,min(4vw,2.4vh),20px)}
-    .intro h1{font-size:2.2em}
-    .intro .kw{margin-top:1.3em; font-size:max(10px,.68em); line-height:1.6}
+    .cover{font-size:min(1.62vw,1.05vh)}
+    .cover .c1{max-width:none; font-size:max(12px,1.12em)}
+    .cover .c2,.cover .c3{max-width:30em; font-size:max(10.5px,.82em)}
+    .frost::before{background:rgba(16,13,17,.5)}
+    .cover .c{letter-spacing:.14em; padding-left:.14em}
     /* the gesture hint and the counter both go: the meta bar already shows the
        index, and touch users do not need to be told to scroll */
     .hint{display:none}
@@ -1148,26 +1177,30 @@ __HEAD__
     .cell.yr{grid-column:1/-1; grid-row:3; text-align:left}
     .ticks{display:none}
   }
-  /* a phone on its side has room for the headline and offer only */
-  @media (max-height:480px){ .intro .kw{display:none} }
+  /* a phone on its side has room for the title and offer only */
+  @media (max-height:480px){ .cover{font-size:min(1vw,2.2vh)} .cover .c2,.cover .c3{display:none} }
   @media (prefers-reduced-motion:reduce){
     .slide.on video,.slide.on img{animation:none}
+    .cover,.cover>p,.cover>h1,.frost,.frost::before,.mark,.count,.bar,.ticks{transition:none!important}
   }
   noscript .bar{position:static}
 </style>
 </head>
-<body>
+<body class="covered">
 
 <div class="film"><div class="parallax" id="px">__SLIDES__</div></div>
 
+<div class="cover">
+  <div class="frost"></div>
+  <p class="t">__MARK__</p>
+  <h1 class="t">__HEADLINE__</h1>
+  <p class="c c1">__SERVICE__</p>
+  <p class="c c2">__OFFER__</p>
+  <p class="c c3">__KEYWORDS__</p>
+</div>
+
 <div class="ui">
   <div class="mark">__MARK__</div>
-  <div class="intro">
-    <h1>__HEADLINE__</h1>
-    <p>__SERVICE__</p>
-    <p class="kw">__OFFER__</p>
-    <p class="kw">__KEYWORDS__</p>
-  </div>
   <div class="count"><span id="cNow">01</span> &#8202;/&#8202; <span id="cAll">01</span></div>
 
   <a class="bar" id="bar" href="#">
@@ -1320,8 +1353,22 @@ __HEAD__
     play(next);
   }
 
+  /* the title card sits above the first project: down dissolves it, up from the
+     first project restores it */
+  let settling = false;
+  function cover(on) {
+    document.body.classList.toggle('covered', on);
+    settling = true;
+  }
+  // arriving from another page of this site goes straight to the work
+  if (document.referrer.startsWith(location.origin + '/')) document.body.classList.remove('covered');
+
   function go(dir) {
+    if (document.body.classList.contains('covered')) { if (dir > 0) cover(false); return; }
+    if (dir < 0 && cur === 0) { cover(true); return; }
     show((cur + dir + META.length) % META.length, dir);
+    // landing on the first project: the same flick must not run on into the title
+    if (cur === 0) settling = true;
   }
 
   /* one project per gesture: without the lock a single trackpad flick fires
@@ -1329,11 +1376,21 @@ __HEAD__
   function guard(dir) {
     if (lock) return;
     lock = true;
-    setTimeout(() => { lock = false; }, reduced ? 120 : 1100);
+    const was = document.body.classList.contains('covered');
     go(dir);
+    // the title takes longer to dissolve than a slide takes to change
+    const title = was !== document.body.classList.contains('covered');
+    setTimeout(() => { lock = false; }, reduced ? 120 : title ? 2000 : 1100);
   }
 
+  let lastWheel = 0;
   addEventListener('wheel', (e) => {
+    // a trackpad keeps coasting after the fingers lift: let that run out, so the
+    // flick that dissolves the title does not also skip the first project
+    const quiet = e.timeStamp - lastWheel > 160;
+    lastWheel = e.timeStamp;
+    if (settling && !quiet) return;
+    settling = false;
     const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
     if (Math.abs(d) < 6) return;
     guard(d > 0 ? 1 : -1);
@@ -1379,7 +1436,12 @@ __HEAD__
     // guard the target: a pointerup on window can carry a non-Element target,
     // and an exception here would kill the handler silently
     const el = e.target instanceof Element ? e.target : null;
-    if (moved < 6 && !(el && el.closest('a, button, .nav'))) { swipeDone = true; location.href = META[cur].href; }
+    if (moved < 6 && !(el && el.closest('a, button, .nav'))) {
+      swipeDone = true;
+      if (lock) return;   // a second tap mid-dissolve must not open the project
+      if (document.body.classList.contains('covered')) guard(1);
+      else location.href = META[cur].href;
+    }
   });
   addEventListener('pointercancel', () => { dragging = false; });
 
@@ -1424,7 +1486,7 @@ for key, value in {
     '__MARK__': html.escape(site['name']),
     '__HEADLINE__': html.escape(site['hero_headline']),
     '__SERVICE__': html.escape(site['hero_lede']),
-    '__OFFER__': html.escape('\u00a0/ '.join(name for name, _ in site['services'])),
+    '__OFFER__': html.escape(site['hero_offer'].replace(' /', '\u00a0/').replace('AI ', 'AI\u00a0')),
     '__KEYWORDS__': html.escape(site['hero_keywords'].replace(' /', '\u00a0/')),
     '__EMAIL__': site['email'],
     '__META__': digital_meta,
